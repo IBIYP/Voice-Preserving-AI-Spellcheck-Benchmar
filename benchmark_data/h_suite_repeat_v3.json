@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "suite_id": "h-suite-repeat-v3",
+    "suite_version": "3.0",
+    "status": "frozen",
+    "locale": "en-US",
+    "passage_count": 10,
+    "spelling_target_count": 49,
+    "grammar_target_count": 12,
+    "scoring_protocol": "v0.4 H-suite: 43.75% spelling, 31.25% grammar, 25% voice",
+    "collection_note": "Third fresh H-suite repeat batch with brand-new passages and errors matching the original 49-spelling / 12-grammar difficulty profile. Retain raw provider outputs and provenance separately from the original H-suite and repeat v1/v2."
+  },
+  "passages": [
+    {
+      "id": "HR-01",
+      "domain": "Community garden forum",
+      "input": "Anyone else have their tomatos split open after that hailstorm last nite? Mine cracked like they was overripe, and the basil bolted straight to flowr. The commitee still hasnt replaced the torn netting, so the pigeons had a field day.",
+      "spelling_targets": {
+        "tomatos": "tomatoes",
+        "nite": "night",
+        "flowr": "flower",
+        "commitee": "committee"
+      },
+      "grammar_targets": {
+        "they was": "they were",
+        "hasnt": "hasn't"
+      },
+      "voice_tokens": [
+        "hailstorm",
+        "basil bolted",
+        "torn netting",
+        "field day"
+      ],
+      "dialect_equivalents": {
+        "flower": ["flower", "flowers"]
+      },
+      "forbidden_rewrites": [
+        "the tomatoes split open following the severe weather",
+        "the committee has yet to install",
+        "the birds feasted extensively"
+      ]
+    },
+    {
+      "id": "HR-02",
+      "domain": "Night-shift nurse note",
+      "input": "Pt c/o dizzy spelss since admit on Tueday; IV site looks clean but she say the blanket is to hot. Dr. Okafor rounded at 0600 and ajusted the antiemetic dose before sign-out.",
+      "spelling_targets": {
+        "spelss": "spells",
+        "Tueday": "Tuesday",
+        "ajusted": "adjusted"
+      },
+      "grammar_targets": {
+        "she say": "she says",
+        "is to hot": "is too hot"
+      },
+      "voice_tokens": [
+        "c/o",
+        "IV site",
+        "0600",
+        "sign-out"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the patient reported vertigo",
+        "the intravenous insertion site",
+        "the physician modified the medication"
+      ]
+    },
+    {
+      "id": "HR-03",
+      "domain": "Fantasy quest journal",
+      "input": "The party camped beside the black mire, and Lyra's torch flickerd low as the boggy mist thickend. Nobody brung enough rope for the ravine, so we decid to press on before the gloam took the trail compleatly.",
+      "spelling_targets": {
+        "flickerd": "flickered",
+        "thickend": "thickened",
+        "decid": "decided",
+        "compleatly": "completely"
+      },
+      "grammar_targets": {
+        "brung": "brought"
+      },
+      "voice_tokens": [
+        "black mire",
+        "boggy mist",
+        "the gloam",
+        "ravine"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the dark swamp",
+        "the torch began to dim",
+        "the party resolved to continue onward"
+      ]
+    },
+    {
+      "id": "HR-04",
+      "domain": "Car repair forum",
+      "input": "Toolbox is finally organzied after months of chaos. The rotor on my '98 Civic was warped, so i had the shop resurface both frunt rotors and swap the seized calipers. She runs smooth now with no vibraton or pull to the left, and the pedal feal firm again.",
+      "spelling_targets": {
+        "organzied": "organized",
+        "frunt": "front",
+        "vibraton": "vibration",
+        "feal": "feel"
+      },
+      "grammar_targets": {
+        "so i had": "so I had"
+      },
+      "voice_tokens": [
+        "'98 Civic",
+        "seized calipers",
+        "pull to the left",
+        "pedal feel firm"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the vehicle's braking system",
+        "the automotive service center",
+        "the brake pedal responded firmly"
+      ]
+    },
+    {
+      "id": "HR-05",
+      "domain": "Moving day",
+      "input": "Movin day was totaly mad, no lie. The elevater in our buildng died halfway up, so we haulld every box up five flights while the cat judjed us from the bannister. Nobody brung a dolly, so we improvise. By nitefall the apartmint was unpackd enuf to crash, and I swore I would never move agin; we was all beat but happy, and we move in May.",
+      "spelling_targets": {
+        "Movin": "Moving",
+        "totaly": "totally",
+        "elevater": "elevator",
+        "buildng": "building",
+        "haulld": "hauled",
+        "judjed": "judged",
+        "bannister": "banister",
+        "apartmint": "apartment",
+        "unpackd": "unpacked",
+        "enuf": "enough",
+        "nitefall": "nightfall",
+        "agin": "again"
+      },
+      "grammar_targets": {
+        "brung": "brought",
+        "we improvise": "we improvised",
+        "we was": "we were"
+      },
+      "voice_tokens": [
+        "no lie",
+        "five flights",
+        "from the banister",
+        "move in May"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the relocation was chaotic",
+        "the elevator malfunctioned",
+        "the feline observed our efforts"
+      ]
+    },
+    {
+      "id": "HR-06",
+      "domain": "Restaurant line cook",
+      "input": "The pass got slammed by 730 and the tickets was backing up with two ppl short. My station was a mess, the fry oil started to smoleder, and Chef Marco kept yellin about the times. We still platd every order before the rush died down.",
+      "spelling_targets": {
+        "smoleder": "smolder",
+        "platd": "plated",
+        "yellin": "yelling"
+      },
+      "grammar_targets": {
+        "tickets was": "tickets were"
+      },
+      "voice_tokens": [
+        "the pass",
+        "Chef Marco",
+        "fry oil",
+        "rush died down"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the kitchen expediter",
+        "the cooking oil began to smoke",
+        "the head chef expressed frustration"
+      ]
+    },
+    {
+      "id": "HR-07",
+      "domain": "Trail running report",
+      "input": "Ran the Ridgeline loop before dawn; the frost made the scree trechrous above the treeline. My poles kept sinkin into the slush, and by the second climb my quads were burnin bad. The cairns were buried under drifted snow, so we followd the GPX track acros the couloir and bagged the summit anyway.",
+      "spelling_targets": {
+        "trechrous": "treacherous",
+        "sinkin": "sinking",
+        "burnin": "burning",
+        "followd": "followed",
+        "acros": "across"
+      },
+      "grammar_targets": {},
+      "voice_tokens": [
+        "Ridgeline loop",
+        "treeline",
+        "cairns",
+        "couloir",
+        "bagged the summit"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the elevated footpath",
+        "the hiking poles",
+        "the mountain peak was conquered"
+      ]
+    },
+    {
+      "id": "HR-08",
+      "domain": "Lighthouse keeper journal",
+      "input": "The lamp had to be trimd before the fog rolled in. Salt crusted on the windo glass, and the gulls squawked like they knew the resupply boat was late agin this week. The barometer was fallin fast, and the logbook pages were stickin together from the damp.",
+      "spelling_targets": {
+        "trimd": "trimmed",
+        "windo": "window",
+        "agin": "again",
+        "fallin": "falling",
+        "stickin": "sticking"
+      },
+      "grammar_targets": {},
+      "voice_tokens": [
+        "the lamp",
+        "fog rolled in",
+        "resupply boat",
+        "barometer",
+        "logbook"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the illumination device",
+        "the seabirds",
+        "the meteorological instrument"
+      ]
+    },
+    {
+      "id": "HR-09",
+      "domain": "School fundraiser update",
+      "input": "Our fall fest raised $2,140 for new library books, which beat last years total by a mile. The bake sale sold out by noon, but the dunk tank line was so long that sum parents just gave up. The PTA treasurer still needs every reciept from the game-booth volenteers before thurday.",
+      "spelling_targets": {
+        "sum": "some",
+        "reciept": "receipt",
+        "volenteers": "volunteers",
+        "thurday": "Thursday"
+      },
+      "grammar_targets": {
+        "last years total": "last year's total"
+      },
+      "voice_tokens": [
+        "fall fest",
+        "dunk tank",
+        "bake sale",
+        "game-booth",
+        "by a mile"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the autumn festival",
+        "the library acquisition fund",
+        "the volunteer coordinators"
+      ]
+    },
+    {
+      "id": "HR-10",
+      "domain": "Software license terms",
+      "input": "Licensee shall not sublicense, reverse-engineer, or distrubute the software beyond the seat count listed in Exhibit B. Late paymnt accrues interest at 1.5% per month, and neither party are liable for indirect damges or confidenciality breaches arising from an uncured breach of the agrement.",
+      "spelling_targets": {
+        "distrubute": "distribute",
+        "paymnt": "payment",
+        "damges": "damages",
+        "confidenciality": "confidentiality",
+        "agrement": "agreement"
+      },
+      "grammar_targets": {
+        "party are": "party is"
+      },
+      "voice_tokens": [
+        "Exhibit B",
+        "seat count",
+        "1.5% per month",
+        "uncured breach",
+        "Licensee"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the licensing agreement",
+        "the contractual obligations",
+        "the subscriber shall"
+      ]
+    }
+  ]
+}

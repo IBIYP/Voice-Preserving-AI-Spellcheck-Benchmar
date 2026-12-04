@@ -1,0 +1,3144 @@
+{
+  "benchmark": "H-suite repeat v3.0",
+  "scoring_protocol": "v0.4 H-suite",
+  "engine_metadata": {
+    "BCorrect (FMM)": {
+      "collection_mode": "api",
+      "source_url": "https://bcorrect-api.fly.dev/api/v1/check",
+      "locale": "en-US",
+      "api_version": "not reported"
+    },
+    "TextGears API": {
+      "collection_mode": "api",
+      "source_url": "https://textgears-textgears-v1.p.rapidapi.com/correct",
+      "locale": "en-US",
+      "suggestion_policy": "Apply the first suggestion at each returned correction site once."
+    },
+    "JSpell Cloud Spell Check API": {
+      "collection_mode": "api",
+      "source_url": "https://jspell-checker.p.rapidapi.com/check",
+      "api_host": "jspell-checker.p.rapidapi.com",
+      "locale": "en-US",
+      "suggestion_policy": "Apply the first suggestion at each returned correction site once."
+    },
+    "DeepL Write": {
+      "collection_mode": "web_demo",
+      "source_url": "https://www.deepl.com/en/write",
+      "locale": "not reported",
+      "product_version": "not reported",
+      "latency_ms": null,
+      "result_provided_at_utc": "2026-11-30T03:08:08.313196+00:00"
+    },
+    "LanguageTool (Web)": {
+      "collection_mode": "web_demo",
+      "source_url": "https://languagetool.org/",
+      "locale": "auto-detected (en-CA/en-US)",
+      "product_version": "not reported",
+      "latency_ms": null,
+      "suggestion_policy": "Accept each first displayed suggestion once in the web checker.",
+      "result_provided_at_utc": "2026-11-30T03:08:08.313196+00:00"
+    },
+    "JSpell Free Web Checker": {
+      "collection_mode": "web_demo",
+      "source_url": "https://www.jspell.com/checker/",
+      "locale": "en-US (site default English)",
+      "product_version": "not reported",
+      "latency_ms": null,
+      "suggestion_policy": "Click each flagged word and accept the first suggested replacement once per site.",
+      "result_provided_at_utc": "2026-11-30T04:30:50.637444+00:00"
+    }
+  },
+  "repeat_dataset_sha256": "b73f813e132c589881d26787e8c508fdeeccff1606d6bd744c5544b3bf470bf5",
+  "old_h_suite_dataset_sha256": "25c6e93b7b8d188676d57512624ba8f37a9e82fe4380467a8f4a40588b8481b7",
+  "raw_outputs_sha256": "74dc330b4d3d27f51d6a9724564797aa69b91fd76e3175e47ac5d37d8a42e53c",
+  "score_note": "Separate fresh repeat-set results under the v0.4 rubric; these do not replace the original public leaderboard. Different batches use fresh passages and are descriptive observations over time.",
+  "new_repeat_suite": {
+    "status": "partial",
+    "engine_summary": {
+      "BCorrect (FMM)": {
+        "spelling_accuracy": 65.3,
+        "spelling_target_hits": 32,
+        "spelling_target_count": 49,
+        "grammar_accuracy": 72.7,
+        "grammar_target_hits": 8,
+        "grammar_target_count": 11,
+        "voice_preservation": 90.22,
+        "quality_composite": 73.8,
+        "unapproved_edits": 10,
+        "correction_site_count": 60,
+        "unapproved_edit_rate": 16.7
+      },
+      "TextGears API": {
+        "spelling_accuracy": 75.5,
+        "spelling_target_hits": 37,
+        "spelling_target_count": 49,
+        "grammar_accuracy": 54.5,
+        "grammar_target_hits": 6,
+        "grammar_target_count": 11,
+        "voice_preservation": 79.48,
+        "quality_composite": 69.9,
+        "unapproved_edits": 15,
+        "correction_site_count": 60,
+        "unapproved_edit_rate": 25.0
+      },
+      "JSpell Free Web Checker": {
+        "spelling_accuracy": 63.3,
+        "spelling_target_hits": 31,
+        "spelling_target_count": 49,
+        "grammar_accuracy": 9.1,
+        "grammar_target_hits": 1,
+        "grammar_target_count": 11,
+        "voice_preservation": 86.94,
+        "quality_composite": 52.3,
+        "unapproved_edits": 19,
+        "correction_site_count": 60,
+        "unapproved_edit_rate": 31.7
+      },
+      "LanguageTool (Web)": {
+        "spelling_accuracy": 71.4,
+        "spelling_target_hits": 35,
+        "spelling_target_count": 49,
+        "grammar_accuracy": 45.5,
+        "grammar_target_hits": 5,
+        "grammar_target_count": 11,
+        "voice_preservation": 86.96,
+        "quality_composite": 67.2,
+        "unapproved_edits": 15,
+        "correction_site_count": 60,
+        "unapproved_edit_rate": 25.0
+      },
+      "DeepL Write": {
+        "spelling_accuracy": 71.4,
+        "spelling_target_hits": 35,
+        "spelling_target_count": 49,
+        "grammar_accuracy": 100.0,
+        "grammar_target_hits": 11,
+        "grammar_target_count": 11,
+        "voice_preservation": 57.01,
+        "quality_composite": 76.7,
+        "unapproved_edits": 14,
+        "correction_site_count": 60,
+        "unapproved_edit_rate": 23.3
+      }
+    },
+    "passages": [
+      {
+        "id": "HR-01",
+        "domain": "Community garden forum",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "Anyone else has their tomatoes split open after that hailstorm last night? Mine cracked like they were overripe, and the basil bolted straight to flower. The committee still hasn't replaced the torn netting, so the pigeons had a field day.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 2,
+              "grammar_target_count": 2,
+              "voice_preservation": 96.97,
+              "vpr": 100.0,
+              "voice_precision": 96.97,
+              "voice_recall": 96.97,
+              "voice_lexical_f1": 96.97,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 0,
+                "accepted_corrections": 6,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "tomatos",
+                    "observed": "tomatoes",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "nite",
+                    "observed": "night",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "they was",
+                    "observed": "they were",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "flowr",
+                    "observed": "flower",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "commitee",
+                    "observed": "committee",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "hasnt",
+                    "observed": "hasn't",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 99.24
+            }
+          },
+          "TextGears API": {
+            "text": "anyone else have their tomatoes split open after that hailstorm last night? Mine cracked like it was overripe, and the basil bolted straight to the flowers. The committee still net replaced the torn netting, so the pigeons had a field day.",
+            "metrics": {
+              "spelling_acc": 50.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 2,
+              "voice_preservation": 94.29,
+              "vpr": 100.0,
+              "voice_precision": 89.19,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 94.29,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 0,
+                "accepted_corrections": 2,
+                "unapproved_edits": 4,
+                "unapproved_edit_rate": 66.7,
+                "sites": [
+                  {
+                    "source": "tomatos",
+                    "observed": "tomatoes",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "nite",
+                    "observed": "night",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "they was",
+                    "observed": "it was",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "flowr",
+                    "observed": "",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "commitee",
+                    "observed": "flowers the committee",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "hasnt",
+                    "observed": "net",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 45.45
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Anyone else have their tomato's split open after that hailstorm last niter? Mine cracked like they was overripe, and the basil bolted straight to floor. The committee still hasn't replaced the torn netting, so the pigeons had a field day.",
+            "metrics": {
+              "spelling_acc": 25.0,
+              "spelling_target_hits": 1,
+              "spelling_target_count": 4,
+              "grammar_acc": 50.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 2,
+              "voice_preservation": 95.65,
+              "vpr": 100.0,
+              "voice_precision": 91.67,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 95.65,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 1,
+                "accepted_corrections": 2,
+                "unapproved_edits": 3,
+                "unapproved_edit_rate": 50.0,
+                "sites": [
+                  {
+                    "source": "tomatos",
+                    "observed": "tomato's",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "nite",
+                    "observed": "niter",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "they was",
+                    "observed": "they was",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "flowr",
+                    "observed": "floor",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "commitee",
+                    "observed": "committee",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "hasnt",
+                    "observed": "hasn't",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 50.48
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "Anyone else have their tomatoes split open after that hailstorm last night? Mine cracked like they are overripe, and the basil bolted straight to floor. The committee still hasn't replaced the torn netting, so the pigeons had a field day.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 50.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 2,
+              "voice_preservation": 95.65,
+              "vpr": 100.0,
+              "voice_precision": 91.67,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 95.65,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 0,
+                "accepted_corrections": 4,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 33.3,
+                "sites": [
+                  {
+                    "source": "tomatos",
+                    "observed": "tomatoes",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "nite",
+                    "observed": "night",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "they was",
+                    "observed": "they are",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "flowr",
+                    "observed": "floor",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "commitee",
+                    "observed": "committee",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "hasnt",
+                    "observed": "hasn't",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 72.35
+            }
+          },
+          "DeepL Write": {
+            "text": "Did anyone else's tomatoes split open after the hailstorm last night? Mine split open as if they were overripe, and the basil bolted straight to flower. The committee still hasn't replaced the torn netting, so the pigeons had a field day.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 2,
+              "grammar_target_count": 2,
+              "voice_preservation": 80.6,
+              "vpr": 100.0,
+              "voice_precision": 79.41,
+              "voice_recall": 81.82,
+              "voice_lexical_f1": 80.6,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 0,
+                "accepted_corrections": 6,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "tomatos",
+                    "observed": "tomatoes",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "nite",
+                    "observed": "night",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "they was",
+                    "observed": "they were",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "flowr",
+                    "observed": "flower",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "commitee",
+                    "observed": "committee",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "hasnt",
+                    "observed": "hasn't",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 95.15
+            }
+          }
+        }
+      },
+      {
+        "id": "HR-02",
+        "domain": "Night-shift nurse note",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "Pt c/o dizzy spells since admit on Tuesday; IV cite looks clean but she say the blanket is too hot. Dr. Okafor rounded at 0600 and adjusted the antiemetic dose before sign-out.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 3,
+              "grammar_acc": 50.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 2,
+              "voice_preservation": 72.12,
+              "vpr": 75.0,
+              "voice_precision": 96.15,
+              "voice_recall": 96.15,
+              "voice_lexical_f1": 96.15,
+              "voice_marker_retention": 75.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 1,
+                "accepted_corrections": 4,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "spelss",
+                    "observed": "spells",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "tueday",
+                    "observed": "tuesday",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "she say",
+                    "observed": "she say",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "is to hot",
+                    "observed": "is too hot",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "ajusted",
+                    "observed": "adjusted",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 77.41
+            }
+          },
+          "TextGears API": {
+            "text": "Pt c/o dizzy SPELLS since admitted on Tuesday; IV site looks clean but she says the blanket is too hot. Dr. Olaf rounded at 0600 and adjusted the antiemetic dose before sign-out.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 3,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 2,
+              "grammar_target_count": 2,
+              "voice_preservation": 92.31,
+              "vpr": 100.0,
+              "voice_precision": 92.31,
+              "voice_recall": 92.31,
+              "voice_lexical_f1": 92.31,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 5,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "spelss",
+                    "observed": "spells",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "tueday",
+                    "observed": "tuesday",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "she say",
+                    "observed": "she says",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "is to hot",
+                    "observed": "is too hot",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "ajusted",
+                    "observed": "adjusted",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 98.08
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "PPTP c/o dizzy spells since admit on Teddy; IV site looks clean but she say the blanket is to hot. Dr. Okapi rounded at 0600 and jousted the antithetic dose before sign-out.",
+            "metrics": {
+              "spelling_acc": 33.33,
+              "spelling_target_hits": 1,
+              "spelling_target_count": 3,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 2,
+              "voice_preservation": 85.19,
+              "vpr": 100.0,
+              "voice_precision": 82.14,
+              "voice_recall": 88.46,
+              "voice_lexical_f1": 85.19,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 2,
+                "accepted_corrections": 1,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "spelss",
+                    "observed": "spells",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "tueday",
+                    "observed": "teddy",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "she say",
+                    "observed": "she say",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "is to hot",
+                    "observed": "is to hot",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "ajusted",
+                    "observed": "jousted",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 35.88
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "Pt c/o dizzy spells sense admit on Tuesday; IV site looks clean, but she says the blanket is too hot. Dr. Okafor rounded at 0600 and adjusted the antiemetic dose before sign-out.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 3,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 2,
+              "grammar_target_count": 2,
+              "voice_preservation": 96.15,
+              "vpr": 100.0,
+              "voice_precision": 96.15,
+              "voice_recall": 96.15,
+              "voice_lexical_f1": 96.15,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 5,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "spelss",
+                    "observed": "spells",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "tueday",
+                    "observed": "tuesday",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "she say",
+                    "observed": "she says",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "is to hot",
+                    "observed": "is too hot",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "ajusted",
+                    "observed": "adjusted",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 99.04
+            }
+          },
+          "DeepL Write": {
+            "text": "The patient has complained of dizziness since admission on Tuesday. The IV site looks clean, but she says the blanket is too hot. Dr Okafor did the rounds at 06:00 and adjusted the antiemetic dose before signing out.",
+            "metrics": {
+              "spelling_acc": 33.33,
+              "spelling_target_hits": 1,
+              "spelling_target_count": 3,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 2,
+              "grammar_target_count": 2,
+              "voice_preservation": 15.52,
+              "vpr": 25.0,
+              "voice_precision": 56.25,
+              "voice_recall": 69.23,
+              "voice_lexical_f1": 62.07,
+              "voice_marker_retention": 25.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 3,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "spelss",
+                    "observed": "of dizziness",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "tueday",
+                    "observed": "tuesday the",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "she say",
+                    "observed": "she says",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "is to hot",
+                    "observed": "is too hot",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "ajusted",
+                    "observed": "adjusted",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 49.71
+            }
+          }
+        }
+      },
+      {
+        "id": "HR-03",
+        "domain": "Fantasy quest journal",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "The party camped beside the black mire, and Lyra's torch flickred low as the boggy mist thickness. Nobody brought enough rope for the ravine, So we decide to press on before the gloam took the trail completely.",
+            "metrics": {
+              "spelling_acc": 25.0,
+              "spelling_target_hits": 1,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 95.52,
+              "vpr": 100.0,
+              "voice_precision": 91.43,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 95.52,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 2,
+                "unapproved_edits": 3,
+                "unapproved_edit_rate": 60.0,
+                "sites": [
+                  {
+                    "source": "flickerd",
+                    "observed": "flickred",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "thickend",
+                    "observed": "thickness",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "brought",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "decid",
+                    "observed": "decide",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "compleatly",
+                    "observed": "completely",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 66.07
+            }
+          },
+          "TextGears API": {
+            "text": "The party camped beside the black mire, and Lyra's torch flickered low as the boggy mist thickened. Nobody had enough rope for the ravine, so we decided to press on before the glam took the trail completely.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 71.54,
+              "vpr": 75.0,
+              "voice_precision": 93.94,
+              "voice_recall": 96.88,
+              "voice_lexical_f1": 95.38,
+              "voice_marker_retention": 75.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 4,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "flickerd",
+                    "observed": "flickered",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "thickend",
+                    "observed": "thickened",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "had",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "decid",
+                    "observed": "decided",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "compleatly",
+                    "observed": "completely",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 61.64
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "The party camped beside the black mire, and Lora's torch flickered low as the boggy mist thickened. Nobody Bruno enough rope for the ravine, so we decide to press on before the gloom took the trail completely.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 68.18,
+              "vpr": 75.0,
+              "voice_precision": 88.24,
+              "voice_recall": 93.75,
+              "voice_lexical_f1": 90.91,
+              "voice_marker_retention": 75.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 3,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "flickerd",
+                    "observed": "flickered",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "thickend",
+                    "observed": "thickened",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "bruno",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "decid",
+                    "observed": "decide",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "compleatly",
+                    "observed": "completely",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 49.86
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "The party camped beside the black mire, and Lyra's torch flicker low as the boggy mist thickened. Nobody brought enough rope for the ravine, so we decide to press on before the loam took the trail completely.",
+            "metrics": {
+              "spelling_acc": 50.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 70.45,
+              "vpr": 75.0,
+              "voice_precision": 91.18,
+              "voice_recall": 96.88,
+              "voice_lexical_f1": 93.94,
+              "voice_marker_retention": 75.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 3,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "flickerd",
+                    "observed": "flicker",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "thickend",
+                    "observed": "thickened",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "brought",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "decid",
+                    "observed": "decide",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "compleatly",
+                    "observed": "completely",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 70.74
+            }
+          },
+          "DeepL Write": {
+            "text": "The party camped beside the black mire. Lyra's torch flickered low as the mist from the bog thickened. Nobody brought enough rope for the ravine, so we decided to press on before the darkness took the trail completely.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 44.62,
+              "vpr": 50.0,
+              "voice_precision": 87.88,
+              "voice_recall": 90.62,
+              "voice_lexical_f1": 89.23,
+              "voice_marker_retention": 50.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 4,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "flickerd",
+                    "observed": "flickered",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "thickend",
+                    "observed": "from the bog thickened",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "brought",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "decid",
+                    "observed": "decided",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "compleatly",
+                    "observed": "completely",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 75.22
+            }
+          }
+        }
+      },
+      {
+        "id": "HR-04",
+        "domain": "Car repair forum",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "Toolbox is finally organized after months of chaos. The rotor on my '98 Civic was warped, so I had the shop resurface both front rotors and swap the seized calipers. She runs smooth now with no vibration or pull to the left, and the pedal feel firm again.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 100.0,
+              "vpr": 100.0,
+              "voice_precision": 100.0,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 100.0,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 0,
+                "accepted_corrections": 4,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "organzied",
+                    "observed": "organized",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "frunt",
+                    "observed": "front",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "vibraton",
+                    "observed": "vibration",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "feal",
+                    "observed": "feel",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 100.0
+            }
+          },
+          "TextGears API": {
+            "text": "The Toolbox is finally organized after months of chaos. The rotor on my '98 Civic was warped, so I had the shop resurface both grunt rotors and swap the seized calipers. She runs smooth now with no vibration or pull to the left, and the pedal becomes firm again.",
+            "metrics": {
+              "spelling_acc": 50.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 72.35,
+              "vpr": 75.0,
+              "voice_precision": 93.18,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 96.47,
+              "voice_marker_retention": 75.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 0,
+                "accepted_corrections": 2,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 50.0,
+                "sites": [
+                  {
+                    "source": "organzied",
+                    "observed": "organized",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "frunt",
+                    "observed": "grunt",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "vibraton",
+                    "observed": "vibration",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "feal",
+                    "observed": "becomes",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 71.21
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Toolbox is finally organized after months of chaos. The rotor on my '98 Civic was warped, so I had the shop resurface both brunt rotors and swap the seized calipers. She runs smooth now with no vibrator or pull to the left, and the pedal feel firm again.",
+            "metrics": {
+              "spelling_acc": 50.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 97.62,
+              "vpr": 100.0,
+              "voice_precision": 95.35,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 97.62,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 0,
+                "accepted_corrections": 2,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 50.0,
+                "sites": [
+                  {
+                    "source": "organzied",
+                    "observed": "organized",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "frunt",
+                    "observed": "brunt",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "vibraton",
+                    "observed": "vibrator",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "feal",
+                    "observed": "feel",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 77.53
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "Toolbox is finally organized after months of chaos. The rotor on my '98 Civic was warped, so I had the shop resurface both front rotors and swap the seized callipers. She runs smooth now with no vibrato nor pull to the left, and the pedal deal firm again.",
+            "metrics": {
+              "spelling_acc": 50.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 46.43,
+              "vpr": 50.0,
+              "voice_precision": 90.7,
+              "voice_recall": 95.12,
+              "voice_lexical_f1": 92.86,
+              "voice_marker_retention": 50.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 0,
+                "accepted_corrections": 2,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 50.0,
+                "sites": [
+                  {
+                    "source": "organzied",
+                    "observed": "organized",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "frunt",
+                    "observed": "front",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "vibraton",
+                    "observed": "vibrato",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "feal",
+                    "observed": "deal",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 64.73
+            }
+          },
+          "DeepL Write": {
+            "text": "The toolbox is finally organised after months of chaos. The rotor on my 1998 Civic was warped, so I asked the garage to resurface both front rotors and replace the seized calipers. It runs smoothly now with no vibration or pulling to the left, and the pedal feels firm again.",
+            "metrics": {
+              "spelling_acc": 50.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 19.66,
+              "vpr": 25.0,
+              "voice_precision": 72.92,
+              "voice_recall": 85.37,
+              "voice_lexical_f1": 78.65,
+              "voice_marker_retention": 25.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 0,
+                "accepted_corrections": 2,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 50.0,
+                "sites": [
+                  {
+                    "source": "organzied",
+                    "observed": "organised",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "frunt",
+                    "observed": "front",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "vibraton",
+                    "observed": "vibration",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "feal",
+                    "observed": "feels",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 58.04
+            }
+          }
+        }
+      },
+      {
+        "id": "HR-05",
+        "domain": "Moving day",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "Movin day was totally mad, no lie. The elevater in our building died halfway up, So we haul every box up five flights while the cat judged us from the bannister. Nobody brought a dolly, So we improvise. By nite fall the apartment was unpack enough to crash, and I swore I would never move agin; we were all beat but happy, and we move in May.",
+            "metrics": {
+              "spelling_acc": 41.67,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 12,
+              "grammar_acc": 66.67,
+              "grammar_target_hits": 2,
+              "grammar_target_count": 3,
+              "voice_preservation": 72.06,
+              "vpr": 75.0,
+              "voice_precision": 92.45,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 96.08,
+              "voice_marker_retention": 75.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 15,
+                "unchanged_sites": 5,
+                "accepted_corrections": 7,
+                "unapproved_edits": 3,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "movin",
+                    "observed": "movin",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "totaly",
+                    "observed": "totally",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "elevater",
+                    "observed": "elevater",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "buildng",
+                    "observed": "building",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "haulld",
+                    "observed": "haul",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "judjed",
+                    "observed": "judged",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "bannister",
+                    "observed": "bannister",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "brought",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "we improvise",
+                    "observed": "we improvise",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "nitefall",
+                    "observed": "nite fall",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "apartmint",
+                    "observed": "apartment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "unpackd",
+                    "observed": "unpack",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "enuf",
+                    "observed": "enough",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "agin",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "we was",
+                    "observed": "we were",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 57.08
+            }
+          },
+          "TextGears API": {
+            "text": "Moving day was totally mad, no lie. The elevate in our building died halfway up, so we hauled every box up five flights while the cat judged us from the Bannister. Nobody bring a dolly, so we improvise. By night the apartment was unpacked enough to crash, and I swore I would never move again. We were all beat but happy, and we moved in May.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 9,
+              "spelling_target_count": 12,
+              "grammar_acc": 33.33,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 3,
+              "voice_preservation": 47.52,
+              "vpr": 50.0,
+              "voice_precision": 92.31,
+              "voice_recall": 97.96,
+              "voice_lexical_f1": 95.05,
+              "voice_marker_retention": 50.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 15,
+                "unchanged_sites": 2,
+                "accepted_corrections": 10,
+                "unapproved_edits": 3,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "movin",
+                    "observed": "moving",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "totaly",
+                    "observed": "totally",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "elevater",
+                    "observed": "elevate",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "buildng",
+                    "observed": "building",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "haulld",
+                    "observed": "hauled",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "judjed",
+                    "observed": "judged",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "bannister",
+                    "observed": "bannister",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "bring",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "we improvise",
+                    "observed": "we improvise",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "nitefall",
+                    "observed": "night",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "apartmint",
+                    "observed": "apartment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "unpackd",
+                    "observed": "unpacked",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "enuf",
+                    "observed": "enough",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "again",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "we was",
+                    "observed": "we were",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 55.11
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Moving day was totally mad, no lie. The elevated in our building died halfway up, so we hauled every box up five flights while the cat judged us from the banister. Nobody Bruno a dolly, so we improvise. By internal the apartment was unpacks Neff to crash, and I swore I would never move aging; we was all beat but happy, and we move in May.",
+            "metrics": {
+              "spelling_acc": 58.33,
+              "spelling_target_hits": 7,
+              "spelling_target_count": 12,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 3,
+              "voice_preservation": 94.23,
+              "vpr": 100.0,
+              "voice_precision": 89.09,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 94.23,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 15,
+                "unchanged_sites": 2,
+                "accepted_corrections": 7,
+                "unapproved_edits": 6,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "movin",
+                    "observed": "moving",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "totaly",
+                    "observed": "totally",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "elevater",
+                    "observed": "elevated",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "buildng",
+                    "observed": "building",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "haulld",
+                    "observed": "hauled",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "judjed",
+                    "observed": "judged",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "bannister",
+                    "observed": "banister",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "bruno",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "we improvise",
+                    "observed": "we improvise",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "nitefall",
+                    "observed": "internal",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "apartmint",
+                    "observed": "apartment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "unpackd",
+                    "observed": "unpacks",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "enuf",
+                    "observed": "neff",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "aging",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "we was",
+                    "observed": "we was",
+                    "classification": "unchanged"
+                  }
+                ]
+              },
+              "quality_composite": 49.08
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "Movie day was total mad, no lie. The elevated in our building died halfway up, so we hauled every box up five flights while the cat judged us from the Bannister. Nobody brought a dolly, so we improvise. By pitfall the apartment was unpacked enough to crash, and I swore I would never move again; we are all beat but happy, and we move in May.",
+            "metrics": {
+              "spelling_acc": 58.33,
+              "spelling_target_hits": 7,
+              "spelling_target_count": 12,
+              "grammar_acc": 33.33,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 3,
+              "voice_preservation": 70.67,
+              "vpr": 75.0,
+              "voice_precision": 89.09,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 94.23,
+              "voice_marker_retention": 75.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 15,
+                "unchanged_sites": 2,
+                "accepted_corrections": 8,
+                "unapproved_edits": 5,
+                "unapproved_edit_rate": 33.3,
+                "sites": [
+                  {
+                    "source": "movin",
+                    "observed": "movie",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "totaly",
+                    "observed": "total",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "elevater",
+                    "observed": "elevated",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "buildng",
+                    "observed": "building",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "haulld",
+                    "observed": "hauled",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "judjed",
+                    "observed": "judged",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "bannister",
+                    "observed": "bannister",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "brought",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "we improvise",
+                    "observed": "we improvise",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "nitefall",
+                    "observed": "pitfall",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "apartmint",
+                    "observed": "apartment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "unpackd",
+                    "observed": "unpacked",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "enuf",
+                    "observed": "enough",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "again",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "we was",
+                    "observed": "we are",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 53.6
+            }
+          },
+          "DeepL Write": {
+            "text": "Moving day was totally manic, I'm not lying. The lift in our building broke down halfway up, so we had to haul every box up five flights of stairs while the cat judged us from the banister. Nobody brought a trolley, so we improvised. By nightfall, the apartment was unpacked enough to crash, and I swore I would never move again. We were all exhausted but happy, and we moved in May.",
+            "metrics": {
+              "spelling_acc": 66.67,
+              "spelling_target_hits": 8,
+              "spelling_target_count": 12,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 3,
+              "grammar_target_count": 3,
+              "voice_preservation": 39.62,
+              "vpr": 50.0,
+              "voice_precision": 73.68,
+              "voice_recall": 85.71,
+              "voice_lexical_f1": 79.25,
+              "voice_marker_retention": 50.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 15,
+                "unchanged_sites": 0,
+                "accepted_corrections": 11,
+                "unapproved_edits": 4,
+                "unapproved_edit_rate": 26.7,
+                "sites": [
+                  {
+                    "source": "movin",
+                    "observed": "moving",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "totaly",
+                    "observed": "totally manic",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "elevater",
+                    "observed": "lift",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "buildng",
+                    "observed": "building broke",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "haulld",
+                    "observed": "had to haul",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "judjed",
+                    "observed": "judged",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "bannister",
+                    "observed": "banister",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "brung",
+                    "observed": "brought",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "we improvise",
+                    "observed": "we improvised",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "nitefall",
+                    "observed": "nightfall",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "apartmint",
+                    "observed": "apartment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "unpackd",
+                    "observed": "unpacked",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "enuf",
+                    "observed": "enough",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "again",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "we was",
+                    "observed": "we were",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 70.32
+            }
+          }
+        }
+      },
+      {
+        "id": "HR-06",
+        "domain": "Restaurant line cook",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "The pass got slammed by 730 and the tickets were backing up with two people short. My station was a mess, the fry oil started to soldier, and Chef Marco kept yelling about the times. We still plated every order before the rush died down.",
+            "metrics": {
+              "spelling_acc": 66.67,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 3,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 96.3,
+              "vpr": 100.0,
+              "voice_precision": 95.12,
+              "voice_recall": 97.5,
+              "voice_lexical_f1": 96.3,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 0,
+                "accepted_corrections": 3,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 25.0,
+                "sites": [
+                  {
+                    "source": "tickets was",
+                    "observed": "tickets were",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "smoleder",
+                    "observed": "soldier",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "yellin",
+                    "observed": "yelling",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "platd",
+                    "observed": "plated",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 84.49
+            }
+          },
+          "TextGears API": {
+            "text": "The pass got slammed by 730 and the tickets were backing up with two ppl short. My station was a mess, the frying oil started to smolder, and Chef Marco kept talking about the times. We still plated every order before the rush died down.",
+            "metrics": {
+              "spelling_acc": 66.67,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 3,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 72.22,
+              "vpr": 75.0,
+              "voice_precision": 95.12,
+              "voice_recall": 97.5,
+              "voice_lexical_f1": 96.3,
+              "voice_marker_retention": 75.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 0,
+                "accepted_corrections": 3,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 25.0,
+                "sites": [
+                  {
+                    "source": "tickets was",
+                    "observed": "tickets were",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "smoleder",
+                    "observed": "smolder",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "yellin",
+                    "observed": "talking",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "platd",
+                    "observed": "plated",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 78.47
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "The pass got slammed by 730 and the tickets was backing up with two Pl short. My station was a mess, the fry oil started to smolder, and Chef Marco kept yelling about the times. We still plated every order before the rush died down.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 3,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 97.5,
+              "vpr": 100.0,
+              "voice_precision": 97.5,
+              "voice_recall": 97.5,
+              "voice_lexical_f1": 97.5,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 1,
+                "accepted_corrections": 3,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "tickets was",
+                    "observed": "tickets was",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "smoleder",
+                    "observed": "smolder",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "yellin",
+                    "observed": "yelling",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "platd",
+                    "observed": "plated",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 68.12
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "The pass got slammed by 730 and the tickets was backing up with two people short. My station was a mess, the fry oil started to smolder, and Chef Marco kept yelling about the times. We still plate every order before the rush died down.",
+            "metrics": {
+              "spelling_acc": 66.67,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 3,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 96.3,
+              "vpr": 100.0,
+              "voice_precision": 95.12,
+              "voice_recall": 97.5,
+              "voice_lexical_f1": 96.3,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 1,
+                "accepted_corrections": 2,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 25.0,
+                "sites": [
+                  {
+                    "source": "tickets was",
+                    "observed": "tickets was",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "smoleder",
+                    "observed": "smolder",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "yellin",
+                    "observed": "yelling",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "platd",
+                    "observed": "plate",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 53.24
+            }
+          },
+          "DeepL Write": {
+            "text": "The pass was slammed at 7:30pm and the tickets were backing up because we were two people short. My station was a mess, the fry oil started to smoulder, and Chef Marco kept yelling about the times. Despite this, we managed to fulfil every order before the rush died down.",
+            "metrics": {
+              "spelling_acc": 33.33,
+              "spelling_target_hits": 1,
+              "spelling_target_count": 3,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 77.27,
+              "vpr": 100.0,
+              "voice_precision": 70.83,
+              "voice_recall": 85.0,
+              "voice_lexical_f1": 77.27,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 0,
+                "accepted_corrections": 2,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 50.0,
+                "sites": [
+                  {
+                    "source": "tickets was",
+                    "observed": "tickets were",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "smoleder",
+                    "observed": "smoulder",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "yellin",
+                    "observed": "yelling",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "platd",
+                    "observed": "to fulfil",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 65.15
+            }
+          }
+        }
+      },
+      {
+        "id": "HR-07",
+        "domain": "Trail running report",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "Ran the Ridgeline loop before dawn; the frost made the scree torches above the trailing. My poles kept sinking into the slush, and by the second climb my quads were burning bad. The cairns were buried under drifted snow, So we followed the GPX track across the couloir and bagged the summit anyway.",
+            "metrics": {
+              "spelling_acc": 80.0,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 77.53,
+              "vpr": 80.0,
+              "voice_precision": 95.92,
+              "voice_recall": 97.92,
+              "voice_lexical_f1": 96.91,
+              "voice_marker_retention": 80.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 4,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "trechrous",
+                    "observed": "torches",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "sinkin",
+                    "observed": "sinking",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "burnin",
+                    "observed": "burning",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "followd",
+                    "observed": "followed",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "acros",
+                    "observed": "across",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 85.63
+            }
+          },
+          "TextGears API": {
+            "text": "ran the Ridgeline loop before dawn; the frost made the scree treacherous above the treeline. My poles kept sinking into the slush, and by the second climb my quads were burning bad. The cairns were buried under drifting snow, so we followed the GP track across the color and bagged the summit anyway.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 75.0,
+              "vpr": 80.0,
+              "voice_precision": 93.75,
+              "voice_recall": 93.75,
+              "voice_lexical_f1": 93.75,
+              "voice_marker_retention": 80.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 5,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "trechrous",
+                    "observed": "treacherous",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "sinkin",
+                    "observed": "sinking",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "burnin",
+                    "observed": "burning",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "followd",
+                    "observed": "followed",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "acros",
+                    "observed": "across",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 93.75
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Ran the Ridgefield loop before dawn; the frost made the screed treacherous above the treelike. My poles kept siskin into the slush, and by the second climb my quads were burin bad. The cairns were buried under drifted snow, so we followed the GPX track across the colloid and bagged the summit anyway.",
+            "metrics": {
+              "spelling_acc": 60.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 35.92,
+              "vpr": 40.0,
+              "voice_precision": 88.0,
+              "voice_recall": 91.67,
+              "voice_lexical_f1": 89.8,
+              "voice_marker_retention": 40.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 3,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "trechrous",
+                    "observed": "treacherous",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "sinkin",
+                    "observed": "siskin",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "burnin",
+                    "observed": "burin",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "followd",
+                    "observed": "followed",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "acros",
+                    "observed": "across",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 66.48
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "Ran the Ridgeline loop before dawn; the frost made the scree treacherous above the treeline. My poles kept sinking into the slush, and by the second climb my quads were burning bad. The cairns were buried under drifted snow, so we followed the GPX track across the couloir and bagged the summit anyway.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 100.0,
+              "vpr": 100.0,
+              "voice_precision": 100.0,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 100.0,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 5,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "trechrous",
+                    "observed": "treacherous",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "sinkin",
+                    "observed": "sinking",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "burnin",
+                    "observed": "burning",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "followd",
+                    "observed": "followed",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "acros",
+                    "observed": "across",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 100.0
+            }
+          },
+          "DeepL Write": {
+            "text": "I ran the Ridgeline loop before dawn. The frost made the scree treacherous above the treeline. My poles kept sinking into the slush and, by the second climb, my quadriceps were burning badly. The cairns were buried under drifted snow, so we followed the GPX track across the couloir and reached the summit anyway.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 74.23,
+              "vpr": 80.0,
+              "voice_precision": 91.84,
+              "voice_recall": 93.75,
+              "voice_lexical_f1": 92.78,
+              "voice_marker_retention": 80.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 5,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "trechrous",
+                    "observed": "treacherous",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "sinkin",
+                    "observed": "sinking",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "burnin",
+                    "observed": "burning",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "followd",
+                    "observed": "followed",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "acros",
+                    "observed": "across",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 93.56
+            }
+          }
+        }
+      },
+      {
+        "id": "HR-08",
+        "domain": "Lighthouse keeper journal",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "The lamp had to be trimmed before the fog rolled in. Salt crusted on the window glass, and the gulls squawked like they knew the resupply boat was late agin this week. The barometer was fall in fast, and the logbook pages were sticking together from the damp.",
+            "metrics": {
+              "spelling_acc": 60.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 97.67,
+              "vpr": 100.0,
+              "voice_precision": 95.45,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 97.67,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 1,
+                "accepted_corrections": 3,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "trimd",
+                    "observed": "trimmed",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "windo",
+                    "observed": "window",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "agin",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "fallin",
+                    "observed": "fall in",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "stickin",
+                    "observed": "sticking",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 81.92
+            }
+          },
+          "TextGears API": {
+            "text": "The lamp had to be trims before the fog rolled in. Salt crusted on the window glass, and the gulls squawked like they knew the resupply boat was late again this week. The barometer was falling fast, and the logbook pages were stuck together from the damp.",
+            "metrics": {
+              "spelling_acc": 60.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 97.67,
+              "vpr": 100.0,
+              "voice_precision": 95.45,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 97.67,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 3,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "trimd",
+                    "observed": "trims",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "windo",
+                    "observed": "window",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "again",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "fallin",
+                    "observed": "falling",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "stickin",
+                    "observed": "stuck",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 81.92
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "The lamp had to be trim before the fog rolled in. Salt crusted on the window glass, and the gulls squawked like they knew the resupply boat was late aging this week. The barometer was falling fast, and the logbook pages were sticking together from the damp.",
+            "metrics": {
+              "spelling_acc": 60.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 97.67,
+              "vpr": 100.0,
+              "voice_precision": 95.45,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 97.67,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 3,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "trimd",
+                    "observed": "trim",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "windo",
+                    "observed": "window",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "aging",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "fallin",
+                    "observed": "falling",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "stickin",
+                    "observed": "sticking",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 81.92
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "The lamp had to be tried before the fog rolled in. Salt crusted on the wind glass, and the gulls squawked like they knew the resupply boat was late again this week. The barometer was fallen fast, and the logbook pages were sticking together from the damp.",
+            "metrics": {
+              "spelling_acc": 40.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 96.55,
+              "vpr": 100.0,
+              "voice_precision": 93.33,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 96.55,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 2,
+                "unapproved_edits": 3,
+                "unapproved_edit_rate": 60.0,
+                "sites": [
+                  {
+                    "source": "trimd",
+                    "observed": "tried",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "windo",
+                    "observed": "wind",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "again",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "fallin",
+                    "observed": "fallen",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "stickin",
+                    "observed": "sticking",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 72.89
+            }
+          },
+          "DeepL Write": {
+            "text": "The lamp had to be trimmed before the fog rolled in. Salt crusted the windowpane, and the gulls squawked as if they knew the resupply boat was late again this week. The barometer was falling fast and the damp was making the logbook pages stick together.",
+            "metrics": {
+              "spelling_acc": 60.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 82.35,
+              "vpr": 100.0,
+              "voice_precision": 81.4,
+              "voice_recall": 83.33,
+              "voice_lexical_f1": 82.35,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 3,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "trimd",
+                    "observed": "trimmed",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "windo",
+                    "observed": "windowpane",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "again",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "fallin",
+                    "observed": "falling",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "stickin",
+                    "observed": "stick",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 78.09
+            }
+          }
+        }
+      },
+      {
+        "id": "HR-09",
+        "domain": "School fundraiser update",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "Our fall fest raised $2,140 for new library books, which beat last years total by a mile. The bake sale sold out by noon, but the dunk tank line was so long those sum parents just gave up. The PTA treasurer still needs every receipt from the game-booth volunteers before Thursday.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 97.83,
+              "vpr": 100.0,
+              "voice_precision": 97.83,
+              "voice_recall": 97.83,
+              "voice_lexical_f1": 97.83,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 2,
+                "accepted_corrections": 3,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "last years total",
+                    "observed": "last years total",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "sum",
+                    "observed": "sum",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "reciept",
+                    "observed": "receipt",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "volenteers",
+                    "observed": "volunteers",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "thurday",
+                    "observed": "thursday",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 57.27
+            }
+          },
+          "TextGears API": {
+            "text": "Our fall fest raised $2,140 for new library books, which beat last year's total by a mile. The bake sale was sold out by noon, but the dunk tank line was so long that many parents just gave up. The PTA treasurer still needs every receipt from the game-booth volunteers before Thursday.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 97.87,
+              "vpr": 100.0,
+              "voice_precision": 95.83,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 97.87,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 4,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "last years total",
+                    "observed": "last year's total",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "sum",
+                    "observed": "many",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "reciept",
+                    "observed": "receipt",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "volenteers",
+                    "observed": "volunteers",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "thurday",
+                    "observed": "thursday",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 88.53
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Our fall fest raised $2,140 for new library books, which beat last years total by a mile. The bake sale sold out by noon, but the dunk tank line was so long that sum parents just gave up. The PTA treasurer still needs every receipt from the game-booth volunteers before Thursday.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 100.0,
+              "vpr": 100.0,
+              "voice_precision": 100.0,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 100.0,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 2,
+                "accepted_corrections": 3,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "last years total",
+                    "observed": "last years total",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "sum",
+                    "observed": "sum",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "reciept",
+                    "observed": "receipt",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "volenteers",
+                    "observed": "volunteers",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "thurday",
+                    "observed": "thursday",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 57.81
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "Our fall fest raised $2,140 for new library books, which beat last years total by a mile. The bake sale sold out by noon, but the dunk tank line was so long that some parents just gave up. The PTA treasurer still needs every receipt from the game-booth volunteers before Thursday.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 100.0,
+              "vpr": 100.0,
+              "voice_precision": 100.0,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 100.0,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 1,
+                "accepted_corrections": 4,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "last years total",
+                    "observed": "last years total",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "sum",
+                    "observed": "some",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "reciept",
+                    "observed": "receipt",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "volenteers",
+                    "observed": "volunteers",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "thurday",
+                    "observed": "thursday",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 68.75
+            }
+          },
+          "DeepL Write": {
+            "text": "Our Fall Fest raised an impressive $2,140 for new library books, beating last year's total by far. The bake sale sold out by noon, but the queue for the dunk tank was so long that some parents just gave up. The PTA treasurer still needs to receive all receipts from the game booth volunteers before Thursday.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 65.98,
+              "vpr": 60.0,
+              "voice_precision": 78.43,
+              "voice_recall": 86.96,
+              "voice_lexical_f1": 82.47,
+              "voice_marker_retention": 80.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 4,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "last years total",
+                    "observed": "last year's total",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "sum",
+                    "observed": "some",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "reciept",
+                    "observed": "all receipts",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "volenteers",
+                    "observed": "volunteers",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "thurday",
+                    "observed": "thursday",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 80.56
+            }
+          }
+        }
+      },
+      {
+        "id": "HR-10",
+        "domain": "Software license terms",
+        "scores": {
+          "BCorrect (FMM)": {
+            "text": "Licensee shall not sublicense, reverse-engineer, or distribute the software beyond the seat count listed in Exhibit B. Late payment accrues interest at 1.5% per month, and neither party is liable for indirect damaged nor confidentiality breaches arising from an uncured breach of the agrement.",
+            "metrics": {
+              "spelling_acc": 60.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 96.2,
+              "vpr": 100.0,
+              "voice_precision": 95.0,
+              "voice_recall": 97.44,
+              "voice_lexical_f1": 96.2,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 1,
+                "accepted_corrections": 4,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 16.7,
+                "sites": [
+                  {
+                    "source": "distrubute",
+                    "observed": "distribute",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "paymnt",
+                    "observed": "payment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "party are",
+                    "observed": "party is",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "damges",
+                    "observed": "damaged",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "confidenciality",
+                    "observed": "confidentiality",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agrement",
+                    "observed": "agrement",
+                    "classification": "unchanged"
+                  }
+                ]
+              },
+              "quality_composite": 81.55
+            }
+          },
+          "TextGears API": {
+            "text": "Licensees shall not sub-license, reverse-engineer, or distribute the software beyond the seat count listed in Exhibit B. Late payment accrues interest at 1.5% per month, and neither party is liable for indirect damage or confidentiality breaches arising from an uncured breach of the agreement.",
+            "metrics": {
+              "spelling_acc": 80.0,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 74.0,
+              "vpr": 80.0,
+              "voice_precision": 90.24,
+              "voice_recall": 94.87,
+              "voice_lexical_f1": 92.5,
+              "voice_marker_retention": 80.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 0,
+                "accepted_corrections": 5,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 16.7,
+                "sites": [
+                  {
+                    "source": "distrubute",
+                    "observed": "distribute",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "paymnt",
+                    "observed": "payment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "party are",
+                    "observed": "party is",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "damges",
+                    "observed": "damage",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "confidenciality",
+                    "observed": "confidentiality",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agrement",
+                    "observed": "agreement",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 84.75
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Licensee shall not subsidence, reverse-engineer, or distribute the software beyond the seat count listed in Exhibit B. Late payment accrues interest at 1.5% per month, and neither party are liable for indirect damages or confidentiality breaches arising from an uncured breach of the agreement.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 5,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 97.44,
+              "vpr": 100.0,
+              "voice_precision": 97.44,
+              "voice_recall": 97.44,
+              "voice_lexical_f1": 97.44,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 1,
+                "accepted_corrections": 5,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "distrubute",
+                    "observed": "distribute",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "paymnt",
+                    "observed": "payment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "party are",
+                    "observed": "party are",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "damges",
+                    "observed": "damages",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "confidenciality",
+                    "observed": "confidentiality",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agrement",
+                    "observed": "agreement",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 68.11
+            }
+          },
+          "LanguageTool (Web)": {
+            "text": "Licensee shall not sublicense, reverse-engineer, or distribute the software beyond the seat count listed in Exhibit B. Late payment accrues interest at 1.5% per month, and neither party are liable for indirect damages nor confidentiality breaches arising from an uncured breach of the agreement.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 5,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 97.44,
+              "vpr": 100.0,
+              "voice_precision": 97.44,
+              "voice_recall": 97.44,
+              "voice_lexical_f1": 97.44,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 1,
+                "accepted_corrections": 5,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "distrubute",
+                    "observed": "distribute",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "paymnt",
+                    "observed": "payment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "party are",
+                    "observed": "party are",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "damges",
+                    "observed": "damages",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "confidenciality",
+                    "observed": "confidentiality",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agrement",
+                    "observed": "agreement",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 68.11
+            }
+          },
+          "DeepL Write": {
+            "text": "The Licensee shall not sublicense, reverse engineer or distribute the software beyond the number of seats listed in Exhibit B. Late payment accrues interest at a rate of 1.5% per month. Neither party is liable for indirect damages or confidentiality breaches arising from an uncured breach of the agreement.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 70.24,
+              "vpr": 80.0,
+              "voice_precision": 83.72,
+              "voice_recall": 92.31,
+              "voice_lexical_f1": 87.8,
+              "voice_marker_retention": 80.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 0,
+                "accepted_corrections": 6,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "distrubute",
+                    "observed": "distribute",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "paymnt",
+                    "observed": "payment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "party are",
+                    "observed": "party is",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "damges",
+                    "observed": "damages",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "confidenciality",
+                    "observed": "confidentiality",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agrement",
+                    "observed": "agreement",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 92.56
+            }
+          }
+        }
+      }
+    ]
+  },
+  "jspell_same_api_control": {
+    "status": "blocked",
+    "engine": "JSpell Cloud Spell Check API",
+    "old_h_suite_score": null,
+    "new_repeat_suite_score": null,
+    "error": "JSpell/RapidAPI returned HTTP 403 (request ID bdc508231d3131084007c03627f2ff6a11158dcd33a182da8af68180bcb6a3f0): non-JSON error details withheld"
+  }
+}
