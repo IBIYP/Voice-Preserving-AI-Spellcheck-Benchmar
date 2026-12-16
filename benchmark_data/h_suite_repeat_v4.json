@@ -1,0 +1,295 @@
+{
+  "metadata": {
+    "suite_id": "h-suite-repeat-v4",
+    "suite_version": "4.0",
+    "status": "frozen",
+    "locale": "en-US",
+    "passage_count": 10,
+    "spelling_target_count": 49,
+    "grammar_target_count": 12,
+    "scoring_protocol": "v0.4 H-suite: 43.75% spelling, 31.25% grammar, 25% voice",
+    "collection_note": "Fourth fresh H-suite repeat batch with brand-new passages and errors matching the original 49-spelling / 12-grammar difficulty profile. Retain raw provider outputs and provenance separately from the original H-suite and repeat v1/v2/v3."
+  },
+  "passages": [
+    {
+      "id": "HR-01",
+      "domain": "Farmers market bakery caption",
+      "input": "Fresh out of the oven for Saterday market: sourdogh boules, cinnomon rolls, and a rye loaf that sold out before noon. Our starter finaly woke up after the cold snap, so the crumb is open and the crust sings. If you pre-ordered a pie, pick it up by the blue tent; we ran out of boxes but the staff will wrap it in parchmant. Thank you for all the love this week, it realy keeps this tiny kitchen going.",
+      "spelling_targets": {
+        "Saterday": "Saturday",
+        "sourdogh": "sourdough",
+        "cinnomon": "cinnamon",
+        "finaly": "finally",
+        "parchmant": "parchment",
+        "realy": "really"
+      },
+      "grammar_targets": {
+        "boxes but": "boxes, but",
+        "week, it": "week; it"
+      },
+      "voice_tokens": [
+        "cold snap",
+        "crumb is open",
+        "blue tent",
+        "parchment",
+        "tiny kitchen"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "freshly baked artisan breads",
+        "the bakery team",
+        "we appreciate your continued support"
+      ]
+    },
+    {
+      "id": "HR-02",
+      "domain": "Paramedic shift handover",
+      "input": "Unit 12 handover: 68 yo male, acute chest pain, stabel after nitro. Pt was perspiring and asmatic, but sats held at 96 on 2L. We ran a 12-lead en route; it showed no ST elevation, and the hospitle cath lab was notifed. Family at bedside was calm but anxous, so I explained each step. Medic 4 taken over at 0340 with no issues.",
+      "spelling_targets": {
+        "stabel": "stable",
+        "asmatic": "asthmatic",
+        "hospitle": "hospital",
+        "notifed": "notified",
+        "anxous": "anxious"
+      },
+      "grammar_targets": {
+        "Medic 4 taken over": "Medic 4 took over"
+      },
+      "voice_tokens": [
+        "12-lead",
+        "ST elevation",
+        "cath lab",
+        "0340",
+        "Medic 4"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the patient was experiencing thoracic discomfort",
+        "the medical facility",
+        "the emergency response team"
+      ]
+    },
+    {
+      "id": "HR-03",
+      "domain": "Climbing gym route review",
+      "input": "Climbed the new overhang at the gym last night and it was brutal in the best way. The crimps are tiny, the slopers feel like greased glass, and the dyno at the top is totaly reachable if you trust your feet. I fell twice before sticking it, and my forearms were pumpped after. Staff was super freindly and the route setters clearly put thought into the movment. Bring chalk and a towel, you will need both.",
+      "spelling_targets": {
+        "totaly": "totally",
+        "pumpped": "pumped",
+        "freindly": "friendly",
+        "movment": "movement"
+      },
+      "grammar_targets": {
+        "Staff was": "Staff were",
+        "towel, you will": "towel; you will"
+      },
+      "voice_tokens": [
+        "crimps",
+        "slopers",
+        "dyno",
+        "route setters",
+        "chalk"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "an easy climbing experience",
+        "the fitness center",
+        "the staff members were pleasant"
+      ]
+    },
+    {
+      "id": "HR-04",
+      "domain": "Historical reenactment blog",
+      "input": "Our regimant mustered at dawn on the frozen field, wool coats stiff with frost. The canon crew spent an hour raming powder before the first volley, and the drummer boy kept steady beat despite the wind. By noon my musket was fouled and my hands were numb, but the crowd cheered when the line finaly advanced. We will march agin next spring, though my boots may not survive it.",
+      "spelling_targets": {
+        "regimant": "regiment",
+        "canon": "cannon",
+        "raming": "ramming",
+        "finaly": "finally",
+        "agin": "again"
+      },
+      "grammar_targets": {
+        "kept steady beat": "kept a steady beat"
+      },
+      "voice_tokens": [
+        "regiment",
+        "wool coats",
+        "cannon crew",
+        "drummer boy",
+        "musket"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "a historical gathering",
+        "participants in period clothing",
+        "the artillery team"
+      ]
+    },
+    {
+      "id": "HR-05",
+      "domain": "Brewery tasting notes",
+      "input": "Poured a hazy pale ale, golden with a tight white head. Nose is grapefruit, wet pine, and a hint of honey. First sip are crisp with a plesant bitterness that lingers, though the finish turns slightly astrigent as it warms. Mouthfeel is medium and smooth, not thin. I would pair this with sharp chedder or grilled sausage. Solid batch overall, and it defintely earns a spot in the rotaton.",
+      "spelling_targets": {
+        "plesant": "pleasant",
+        "astrigent": "astringent",
+        "chedder": "cheddar",
+        "defintely": "definitely",
+        "rotaton": "rotation"
+      },
+      "grammar_targets": {
+        "First sip are": "First sip is"
+      },
+      "voice_tokens": [
+        "grapefruit",
+        "wet pine",
+        "bitterness",
+        "white head",
+        "grilled sausage"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "a refreshing beverage",
+        "the brewery's product",
+        "a well-balanced beer"
+      ]
+    },
+    {
+      "id": "HR-06",
+      "domain": "Science fair recap",
+      "input": "Third graders filled the gym with volcanoes, potato bateries, and one very proud hamster. Maya's project on mold growth won best in show, though her poster was a little crumped at the corner. The judges spend ten minutes at the solar oven table, where two kids was arguing about whether tinfoil realy reflects heat. Every student got a ribbon, and the princapal handed them out with a grin.",
+      "spelling_targets": {
+        "bateries": "batteries",
+        "crumped": "crumpled",
+        "realy": "really",
+        "princapal": "principal"
+      },
+      "grammar_targets": {
+        "judges spend": "judges spent",
+        "kids was": "kids were"
+      },
+      "voice_tokens": [
+        "potato batteries",
+        "best in show",
+        "solar oven",
+        "tinfoil",
+        "ribbon"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "an educational exhibition",
+        "the students' scientific displays",
+        "a commemorative award"
+      ]
+    },
+    {
+      "id": "HR-07",
+      "domain": "Vintage motorcycle restoration forum",
+      "input": "Finaly got the old Bonnie back on the road after a long winter in the garage. The carbs were gummed up, so I soaked them overnite and rebilt each jet with a fresh gaskit kit. Points gap was way off, and the timing took me three tries to dial in. She kicks over on the second try now and idles smooth, though the clutch cable still stiks. Next up is a new set of tires and a proper valve adjustmint.",
+      "spelling_targets": {
+        "Finaly": "Finally",
+        "overnite": "overnight",
+        "rebilt": "rebuilt",
+        "gaskit": "gasket",
+        "stiks": "sticks",
+        "adjustmint": "adjustment"
+      },
+      "grammar_targets": {
+        "idles smooth": "idles smoothly"
+      },
+      "voice_tokens": [
+        "Bonnie",
+        "carbs",
+        "gasket kit",
+        "timing",
+        "clutch cable"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "a vintage automobile",
+        "the engine components",
+        "professional servicing"
+      ]
+    },
+    {
+      "id": "HR-08",
+      "domain": "Storm-chaser field log",
+      "input": "1912 CDT, five miles south of Ellis: towring cumulonimbus with a brutal anvil, and the inflow band is tightning. Dirt is blowing across the highway in sheets, and the wind sock at the airstrip is thrashing. We are sheltered behind a cattle guard watching a wall cloud lower, but no funel yet. Radar shows the core drifing northest at twenty-five knots. Fuel is low, so we will bail after the next scan.",
+      "spelling_targets": {
+        "towring": "towering",
+        "tightning": "tightening",
+        "funel": "funnel",
+        "drifing": "drifting",
+        "northest": "northeast"
+      },
+      "grammar_targets": {},
+      "voice_tokens": [
+        "cumulonimbus",
+        "anvil",
+        "inflow band",
+        "wall cloud",
+        "cattle guard"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "a severe weather event",
+        "the meteorological conditions",
+        "we observed the storm"
+      ]
+    },
+    {
+      "id": "HR-09",
+      "domain": "Podcast show notes",
+      "input": "Episode 47: we sat down with a urban beekeaper who keeps hives on rooftops across the city. She walked us through swarm season, how to read a frame, and why smoke calms the colony. The mic cut out twice, so we spliced around it; honistly the tangents are the best part. Links and a transcript are in the descripton, and the honey tasting video drops friday. Rate and review if you enjoyed it, it helps more than you know.",
+      "spelling_targets": {
+        "beekeaper": "beekeeper",
+        "honistly": "honestly",
+        "descripton": "description",
+        "friday": "Friday"
+      },
+      "grammar_targets": {
+        "a urban": "an urban"
+      },
+      "voice_tokens": [
+        "hives",
+        "swarm season",
+        "colony",
+        "tangents",
+        "transcript"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "an apiculture specialist",
+        "the audio recording",
+        "listeners are encouraged to subscribe"
+      ]
+    },
+    {
+      "id": "HR-10",
+      "domain": "City council meeting minutes",
+      "input": "The council convened at 7:00 p.m. with all members present. Public comment ran forty minutes, mostly about the proposed bike lane on Maple Street. The city engineer presented cost estimates, and the finance director cautioned that the budjet is already tite this year. A moiton to defer the vote pass 5-2 after debate. The clerk will post the revised minutes by thursday, and the next meeting is sceduled for January 14.",
+      "spelling_targets": {
+        "budjet": "budget",
+        "tite": "tight",
+        "moiton": "motion",
+        "thursday": "Thursday",
+        "sceduled": "scheduled"
+      },
+      "grammar_targets": {
+        "vote pass 5-2": "vote passed 5-2"
+      },
+      "voice_tokens": [
+        "bike lane",
+        "cost estimates",
+        "finance director",
+        "motion",
+        "minutes"
+      ],
+      "dialect_equivalents": {},
+      "forbidden_rewrites": [
+        "the municipal governing body",
+        "the budgetary constraints",
+        "citizens voiced concerns"
+      ]
+    }
+  ]
+}

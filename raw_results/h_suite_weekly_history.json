@@ -215,6 +215,64 @@
         "error": "JSpell/RapidAPI returned HTTP 403 (request ID bdc508231d3131084007c03627f2ff6a11158dcd33a182da8af68180bcb6a3f0): non-JSON error details withheld"
       },
       "scorecard": "raw_results/h_suite_repeat_v3_scores.json"
+    },
+    {
+      "week_start_date": "2026-12-16",
+      "suite_id": "h-suite-repeat-v4",
+      "suite_version": "4.0",
+      "dataset_sha256": "45d0387b105eab2dd0a62032d183d9995a460413f5582687ee9a41bd28997042",
+      "scoring_protocol": "v0.4 H-suite: 43.75% spelling, 31.25% grammar, 25% voice",
+      "status": "partial; Collection skipped after the JSpell API returned HTTP 403 (Cloudflare error 1010).",
+      "results_recorded_at_utc": "2026-12-16T22:42:31.603234+00:00",
+      "provider_scores": {
+        "BCorrect (FMM)": {
+          "spelling_accuracy": 68.1,
+          "spelling_target_hits": 32,
+          "spelling_target_count": 47,
+          "grammar_accuracy": 22.2,
+          "grammar_target_hits": 2,
+          "grammar_target_count": 9,
+          "voice_preservation": 92.05,
+          "quality_composite": 59.7,
+          "unapproved_edits": 9,
+          "correction_site_count": 56,
+          "unapproved_edit_rate": 16.1
+        },
+        "TextGears API": {
+          "spelling_accuracy": 80.9,
+          "spelling_target_hits": 38,
+          "spelling_target_count": 47,
+          "grammar_accuracy": 100.0,
+          "grammar_target_hits": 9,
+          "grammar_target_count": 9,
+          "voice_preservation": 88.21,
+          "quality_composite": 88.7,
+          "unapproved_edits": 8,
+          "correction_site_count": 56,
+          "unapproved_edit_rate": 14.3
+        },
+        "DeepL Write": {
+          "spelling_accuracy": 87.2,
+          "spelling_target_hits": 41,
+          "spelling_target_count": 47,
+          "grammar_accuracy": 88.9,
+          "grammar_target_hits": 8,
+          "grammar_target_count": 9,
+          "voice_preservation": 78.89,
+          "quality_composite": 85.7,
+          "unapproved_edits": 7,
+          "correction_site_count": 56,
+          "unapproved_edit_rate": 12.5
+        }
+      },
+      "jspell_same_api_control": {
+        "status": "blocked",
+        "engine": "JSpell Cloud Spell Check API",
+        "old_h_suite_score": null,
+        "new_repeat_suite_score": null,
+        "error": "Collection skipped after the JSpell API returned HTTP 403 (Cloudflare error 1010)."
+      },
+      "scorecard": "raw_results/h_suite_repeat_v4_scores.json"
     }
   ]
 }

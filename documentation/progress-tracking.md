@@ -3,7 +3,7 @@
 The v0.5 protocol is still a draft, with no results collected under that
 protocol. A separate v0.4 H-suite repeat series is now being tracked for fresh
 10-passage batches; completed rounds (`h-suite-repeat-v1`,
-`h-suite-repeat-v2`, and `h-suite-repeat-v3`) are logged in
+`h-suite-repeat-v2`, `h-suite-repeat-v3`, and `h-suite-repeat-v4`) are logged in
 [`../raw_results/h_suite_weekly_history.json`](../raw_results/h_suite_weekly_history.json)
 and plotted as time-based line graphs by `generate_charts.py` (with solid lines
 for retested engines and dashed carry-forward reference lines for engines last
