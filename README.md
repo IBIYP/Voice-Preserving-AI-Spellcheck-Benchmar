@@ -33,7 +33,7 @@ rather than treating any single run as a permanent ranking.
 
 ![Quality composite over time](assets/hybrid_score_comparison.svg)
 
-*Fresh repeat runs over time (`repeat-v1` to `repeat-v4`, solid) vs. the v0.4 H-suite baseline below (dashed, carried forward from `2026-11-14` for tools not re-run every round).*
+*`v0.4` H-suite fixed anchor (`2026-11-14`, left) separated from measured fresh repeat runs (`repeat-v1` to `repeat-v4`, right); no scores are carried forward across unmeasured batches.*
 
 <details>
 <summary>See per-pillar trends over time (Spelling, Grammar, Voice, Unapproved Edits)</summary>
@@ -57,7 +57,7 @@ rather than treating any single run as a permanent ranking.
 | `h-suite-repeat-v3` | 2026-11-29 | 73.8% | 69.9% | 76.7% | 67.2% | 52.3% (web) / API 403 |
 | `h-suite-repeat-v4` | 2026-12-16 | 59.7% | 88.7% | 85.7% | n/a | Blocked (API 403) |
 
-*Notes: Each batch uses 10 brand-new passages (49 spelling + 12 grammar targets), so cross-batch moves are descriptive snapshots, not a controlled week-to-week test. TextGears used its `/spelling` endpoint on `v1` and switched to `/correct` (spelling + grammar) starting on `v2`; DeepL Write's `v2`/`v3` web runs defaulted to UK English (`harbour`, `crowd were`; `organised`, `smoulder`), and its `v4` web run also returned UK English (`colour`, `carburettors`, `tyres`, `mould`). LanguageTool web auto-detected Canadian English (`en-CA`) on the `v3` passages. JSpell's free web checker is spelling-only and was run under a one-shot policy (first suggested replacement per flagged word); its Cloud API remains blocked (HTTP 403).*
+*Notes: Each batch uses 10 brand-new passages (47-49 spelling + 9-12 grammar targets; 56-61 correction sites), so cross-batch moves are descriptive snapshots, not a controlled week-to-week test. TextGears used its `/spelling` endpoint on `v1` and switched to `/correct` (spelling + grammar) starting on `v2`; DeepL Write's `v2`/`v3` web runs defaulted to UK English (`harbour`, `crowd were`; `organised`, `smoulder`), and its `v4` web run also returned UK English (`colour`, `carburettors`, `tyres`, `mould`). LanguageTool web auto-detected Canadian English (`en-CA`) on the `v3` passages. JSpell's free web checker is spelling-only and was run under a one-shot policy (first suggested replacement per flagged word); its Cloud API remains blocked (HTTP 403).*
 
 **All engines are tested at their free tier only** - free API plans and free web demos, exactly as a regular user would get them. We do not test paid tiers (e.g. Grammarly Pro, DeepL Pro), and results say nothing about what those versions would score. Passage length is also capped by the shortest free-tier limit (BCorrect's free API), which is why batches stay at 10 short passages.
 

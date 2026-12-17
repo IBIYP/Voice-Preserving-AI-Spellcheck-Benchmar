@@ -178,6 +178,66 @@ class CurrentChartTests(unittest.TestCase):
             self.assertIn("en-US", chart, chart_name)
             self.assertIn("en-GB", chart, chart_name)
 
+    def test_history_charts_separate_anchor_and_omit_carry_forward_lines(self):
+        scores = generate_charts._load_results()
+        with tempfile.TemporaryDirectory() as output_directory:
+            with patch.object(generate_charts, "ASSETS", Path(output_directory)):
+                generate_charts.build_quality_chart(scores)
+                generate_charts.build_diagnostic_chart(scores)
+                generate_charts.build_weekly_history_chart(scores)
+            quality_root = ElementTree.parse(
+                Path(output_directory) / "hybrid_score_comparison.svg"
+            ).getroot()
+            quality_text = (
+                Path(output_directory) / "hybrid_score_comparison.svg"
+            ).read_text(encoding="utf-8")
+            diag_text = (
+                Path(output_directory) / "correction_site_diagnostic.svg"
+            ).read_text(encoding="utf-8")
+
+        namespace = {"svg": "http://www.w3.org/2000/svg"}
+        lines = quality_root.findall("svg:line", namespace)
+
+        # Anchor-only engines (Grammarly, Sapling) must never have plotted lines in the repeat panel.
+        anchor_only_colors = {
+            generate_charts.CURRENT_ENGINE_COLORS["Grammarly Free Grammar Checker"],
+            generate_charts.CURRENT_ENGINE_COLORS["Sapling Grammar Checker"],
+        }
+        repeat_panel_lines = [
+            el for el in lines
+            if el.attrib.get("stroke") in anchor_only_colors
+            and float(el.attrib["x1"]) < 800
+        ]
+        self.assertEqual(repeat_panel_lines, [])
+
+        # JSpell was only measured in repeat-v3, so it must have 0 repeat plot lines.
+        jspell_color = generate_charts.CURRENT_ENGINE_COLORS["JSpell Free Web Checker"]
+        jspell_plot_lines = [
+            el for el in lines
+            if el.attrib.get("stroke") == jspell_color
+            and float(el.attrib["x1"]) < 800
+        ]
+        self.assertEqual(jspell_plot_lines, [])
+
+        # LanguageTool was measured in repeat-v2 and repeat-v3 only -> exactly 1 plot segment.
+        lt_color = generate_charts.CURRENT_ENGINE_COLORS["LanguageTool API"]
+        lt_plot_lines = [
+            el for el in lines
+            if el.attrib.get("stroke") == lt_color
+            and float(el.attrib["x1"]) < 800
+        ]
+        self.assertEqual(len(lt_plot_lines), 1)
+
+        # Dynamic site range and sharp square corners (no rounded legend cards).
+        self.assertIn("FIXED ANCHOR", quality_text)
+        self.assertIn("n=56-61 sites", quality_text)
+        self.assertNotIn('rx="', quality_text)
+
+        # Unapproved edit rate chart uses the 0%-50% scale when all values are <=45%.
+        self.assertIn(">50%</text>", diag_text)
+        self.assertIn(">10%</text>", diag_text)
+        self.assertNotIn(">100%</text>", diag_text)
+
 
 if __name__ == "__main__":
     unittest.main()

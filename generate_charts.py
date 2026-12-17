@@ -17,16 +17,78 @@ CURRENT_ENGINE_COLORS = {
     "BCorrect (FMM)": "#F08060",
     "LanguageTool API": "#58C4DC",
     "TextGears API": "#3FB950",
-    "DeepL Write": "#3B74E8",
+    "DeepL Write": "#4F8BFF",
     "Sapling Grammar Checker": "#E9DFA9",
-    "JSpell Free Web Checker": "#D47440",
-    "Grammarly Free Grammar Checker": "#D8976F",
+    "JSpell Free Web Checker": "#BC8CFF",
+    "Grammarly Free Grammar Checker": "#F778BA",
 }
 
 EXTRA_ENGINE_COLORS = {
     "LanguageTool (Web)": "#58C4DC",
-    "JSpell Cloud Spell Check API": "#D47440",
+    "JSpell Cloud Spell Check API": "#BC8CFF",
 }
+
+# Per-engine line texture and marker shape so series stay distinguishable in
+# greyscale or for readers with colour-vision differences. Every shape is
+# fillable so filled (retested) and hollow (anchor-only) markers stay distinct.
+ENGINE_LINE_STYLES = {
+    "BCorrect (FMM)": {"dash": "", "marker": "square"},
+    "LanguageTool API": {"dash": "3 3", "marker": "circle"},
+    "TextGears API": {"dash": "6 3", "marker": "triangle"},
+    "DeepL Write": {"dash": "9 3 2 3", "marker": "diamond"},
+    "JSpell Free Web Checker": {"dash": "2 3", "marker": "inv_triangle"},
+    "Sapling Grammar Checker": {"dash": "5 3", "marker": "square"},
+    "Grammarly Free Grammar Checker": {"dash": "3 2 1 2", "marker": "circle"},
+}
+
+ENGINE_STYLE_ALIASES = {
+    "LanguageTool (Web)": "LanguageTool API",
+    "JSpell Cloud Spell Check API": "JSpell Free Web Checker",
+}
+
+DEFAULT_LINE_STYLE = {"dash": "4 3", "marker": "circle"}
+
+
+def _engine_line_style(engine):
+    return ENGINE_LINE_STYLES.get(
+        ENGINE_STYLE_ALIASES.get(engine, engine), DEFAULT_LINE_STYLE
+    )
+
+
+def _marker_svg(shape, x, y, color, filled, size=4.6, opacity=None):
+    opacity_attr = f' opacity="{opacity}"' if opacity is not None else ""
+    fill = color if filled else "#0d1117"
+    stroke = "#0d1117" if filled else color
+    stroke_w = "1.3" if filled else "1.9"
+    if shape == "square":
+        return (
+            f'<rect x="{x - size:g}" y="{y - size:g}" width="{2 * size:g}" '
+            f'height="{2 * size:g}" fill="{fill}" stroke="{stroke}" '
+            f'stroke-width="{stroke_w}"{opacity_attr}/>'
+        )
+    if shape == "triangle":
+        return (
+            f'<polygon points="{x:g},{y - size - 1:g} {x - size - 0.5:g},{y + size:g} '
+            f'{x + size + 0.5:g},{y + size:g}" fill="{fill}" stroke="{stroke}" '
+            f'stroke-width="{stroke_w}"{opacity_attr}/>'
+        )
+    if shape == "inv_triangle":
+        return (
+            f'<polygon points="{x:g},{y + size + 1:g} {x - size - 0.5:g},{y - size:g} '
+            f'{x + size + 0.5:g},{y - size:g}" fill="{fill}" stroke="{stroke}" '
+            f'stroke-width="{stroke_w}"{opacity_attr}/>'
+        )
+    if shape == "diamond":
+        return (
+            f'<polygon points="{x:g},{y - size - 1:g} {x + size + 0.5:g},{y:g} '
+            f'{x:g},{y + size + 1:g} {x - size - 0.5:g},{y:g}" fill="{fill}" '
+            f'stroke="{stroke}" stroke-width="{stroke_w}"{opacity_attr}/>'
+        )
+    return (
+        f'<circle cx="{x:g}" cy="{y:g}" r="{size:g}" fill="{fill}" stroke="{stroke}" '
+        f'stroke-width="{stroke_w}"{opacity_attr}/>'
+    )
+
 
 
 def _validate_engine_roster(scores, source, expected_engines):
@@ -201,15 +263,16 @@ def build_quality_chart(scores):
         with WEEKLY_HISTORY_PATH.open("r", encoding="utf-8") as file:
             entries = json.load(file).get("entries", [])
         if entries:
+            site_range = _format_count_range(entries, "quality_composite", "sites")
             _build_single_history_line_chart(
                 "hybrid_score_comparison.svg",
                 "QUALITY COMPOSITE OVER TIME (ALL COMPETITORS)",
-                "Fresh 10-passage repeat runs (solid) + v0.4 H-suite carry-forward references (dashed) | 43.75% spelling, 31.25% grammar, 25% voice",
+                "v0.4 fixed anchor (left) separated from fresh 10-passage repeat batches (right) | 43.75% spelling, 31.25% grammar, 25% voice",
                 "quality_composite",
                 scores,
                 entries,
                 full_legend_names=True,
-                tolerance_note="Typical tolerance: ~+/-5% (n=61 sites)",
+                tolerance_note=f"Typical tolerance: ~+/-5% ({site_range})",
             )
             return
 
@@ -518,15 +581,18 @@ def build_diagnostic_chart(scores):
         with WEEKLY_HISTORY_PATH.open("r", encoding="utf-8") as file:
             entries = json.load(file).get("entries", [])
         if entries:
+            site_range = _format_count_range(entries, "unapproved_edit_rate", "sites")
             _build_single_history_line_chart(
                 "correction_site_diagnostic.svg",
                 "UNAPPROVED EDIT RATE OVER TIME (LOWER IS BETTER)",
-                "Share of 61 marked correction sites changed to an unapproved edit | Fresh batches (solid) + v0.4 references (dashed)",
+                "Share of marked correction sites changed to an unapproved edit | v0.4 anchor (left) vs. fresh repeat batches (right)",
                 "unapproved_edit_rate",
                 scores,
                 entries,
                 full_legend_names=True,
-                tolerance_note="Typical tolerance: ~+/-5% (n=61 sites)",
+                tolerance_note=f"Typical tolerance: ~+/-5% ({site_range})",
+                lower_is_better=True,
+                preferred_y_max=50,
             )
             return
 
@@ -1027,6 +1093,96 @@ def _wrap_text(text, max_chars):
     return lines
 
 
+def _extract_batch_target_count(scores_dict, metric_key):
+    """Return integer target/site count for a batch, or None if unavailable."""
+    if not isinstance(scores_dict, dict):
+        return None
+    if metric_key == "voice_preservation":
+        return 10
+    for sc in scores_dict.values():
+        if not isinstance(sc, dict):
+            continue
+        if metric_key in ("quality_composite", "unapproved_edit_rate"):
+            if sc.get("correction_site_count") is not None:
+                return int(sc["correction_site_count"])
+            diag = sc.get("correction_site_diagnostic")
+            if isinstance(diag, dict) and diag.get("applicable_sites") is not None:
+                return int(diag["applicable_sites"])
+        elif metric_key == "spelling_accuracy":
+            for field in ("spelling_target_count", "spelling_total_targets"):
+                if sc.get(field) is not None:
+                    return int(sc[field])
+        elif metric_key == "grammar_accuracy":
+            for field in ("grammar_target_count", "grammar_total_targets"):
+                if sc.get(field) is not None:
+                    return int(sc[field])
+    return None
+
+
+def _format_count_range(entries, metric_key, unit):
+    counts = [
+        c
+        for c in (
+            _extract_batch_target_count(entry.get("provider_scores", {}), metric_key)
+            for entry in entries
+        )
+        if c is not None
+    ]
+    if not counts:
+        return f"n=10 {unit}"
+    lo, hi = min(counts), max(counts)
+    if lo == hi:
+        return f"n={lo} {unit}"
+    return f"n={lo}-{hi} {unit}"
+
+
+def _short_count_label(count, metric_key):
+    if count is None:
+        return ""
+    if metric_key == "voice_preservation":
+        return f"{count} pass."
+    if metric_key in ("spelling_accuracy", "grammar_accuracy"):
+        return f"{count} tgt"
+    return f"{count} sites"
+
+
+def _cluster_x_offsets(items, y_threshold=8.5, step=10.0):
+    """Fan out x-offsets for coincident points in a column so markers never hide each other."""
+    if not items:
+        return {}
+    ordered = sorted(items, key=lambda pair: (pair[1], pair[0]))
+    clusters = []
+    for engine, y in ordered:
+        if clusters and y - clusters[-1][-1][1] <= y_threshold:
+            clusters[-1].append((engine, y))
+        else:
+            clusters.append([(engine, y)])
+    offsets = {}
+    for cluster in clusters:
+        size = len(cluster)
+        for idx, (engine, _y) in enumerate(cluster):
+            offsets[engine] = (idx - (size - 1) / 2.0) * step
+    return offsets
+
+
+def _short_engine_name(engine):
+    if engine == "BCorrect (FMM)":
+        return "BCorrect"
+    if engine == "TextGears API":
+        return "TextGears"
+    if engine == "DeepL Write":
+        return "DeepL"
+    if engine in ("LanguageTool API", "LanguageTool (Web)"):
+        return "LanguageTool"
+    if engine == "JSpell Free Web Checker":
+        return "JSpell"
+    if engine == "Sapling Grammar Checker":
+        return "Sapling"
+    if engine == "Grammarly Free Grammar Checker":
+        return "Grammarly"
+    return engine
+
+
 def _build_single_history_line_chart(
     filename,
     title,
@@ -1035,63 +1191,39 @@ def _build_single_history_line_chart(
     baseline_summary,
     entries,
     baseline_date="2026-11-14",
-    full_legend_names=False,
+    full_legend_names=True,
     tolerance_note="Typical tolerance: ~+/-5%",
+    lower_is_better=False,
+    preferred_y_max=100,
 ):
-    """Build one time-based line chart for a single pillar or composite score.
+    """Build a two-panel chart separating the v0.4 fixed anchor from fresh repeat runs.
 
-    Plots only measured fresh-repeat batches on the x-axis for retested engines,
-    while showing non-retested v0.4 competitors as dashed carry-forward reference
-    lines from their last measured v0.4 H-suite score.
+    Left panel: v0.4 fixed H-suite anchor (all 7 engines evaluated on the same
+    baseline set). Right panel: measured fresh repeat runs only, with no
+    carry-forward lines across unmeasured batches and a consistent core-cohort
+    average for comparing batch difficulty.
     """
-    width, height = 1180, 488
+    width, height = 1220, 528
     svg = _start_svg(width, height, title, subtitle)
 
-    x_left, x_right = 110, 730
-    y_top, y_bottom = 92, 365
+    y_top, y_bottom = 96, 380
     y_range = y_bottom - y_top
 
-    for pct in (0, 25, 50, 75, 100):
-        y = y_bottom - pct * y_range / 100
-        dash = ' stroke-dasharray="3 3"' if pct > 0 else ""
-        svg.append(
-            f'<line x1="{x_left}" y1="{y:g}" x2="{x_right}" y2="{y:g}" '
-            f'stroke="#30363d" stroke-width="1"{dash}/>'
-        )
-        svg.append(
-            f'<text x="{x_left - 12}" y="{y + 4:g}" fill="#8b949e" font-size="11" '
-            f'text-anchor="end">{pct}%</text>'
-        )
+    anchor_left, anchor_right = 84, 216
+    x_anchor = 150
+    divider_x = 232
+    repeat_left, repeat_right = 248, 792
+    repeat_x_start, repeat_x_end = 296, 716
 
     time_points = [
         {
             "label": entry.get("suite_id", "batch").replace("h-suite-", ""),
+            "short_tag": entry.get("suite_id", "batch").replace("h-suite-repeat-", ""),
             "date": entry.get("week_start_date", ""),
             "scores": entry.get("provider_scores", {}),
         }
         for entry in entries
     ]
-
-    n_pts = len(time_points)
-    if n_pts == 1:
-        x_positions = [(x_left + x_right) / 2]
-    else:
-        step = (x_right - x_left - 100) / (n_pts - 1)
-        x_positions = [x_left + 50 + i * step for i in range(n_pts)]
-
-    for x, tp in zip(x_positions, time_points):
-        svg.append(
-            f'<line x1="{x:g}" y1="{y_top}" x2="{x:g}" y2="{y_bottom}" '
-            'stroke="#21262d" stroke-width="1" stroke-dasharray="3 3"/>'
-        )
-        svg.append(
-            f'<text x="{x:g}" y="{y_bottom + 22}" fill="#f0f6fc" font-size="11" '
-            f'font-weight="700" text-anchor="middle">{html.escape(tp["label"])}</text>'
-        )
-        svg.append(
-            f'<text x="{x:g}" y="{y_bottom + 38}" fill="#8b949e" font-size="10" '
-            f'text-anchor="middle">{html.escape(tp["date"])}</text>'
-        )
 
     all_engines = list(CURRENT_ENGINE_COLORS.keys())
     engine_aliases = {"LanguageTool (Web)": "LanguageTool API"}
@@ -1105,224 +1237,509 @@ def _build_single_history_line_chart(
                 all_engines.append(canonical)
         merged_time_points.append({**tp, "scores": merged_scores})
 
-    series_data = {}
-    retested_engines = []
-    carried_engines = []
-    end_labels = []
+    # Determine y-axis upper bound (always starting honestly at 0%).
+    observed_vals = []
+    for eng in all_engines:
+        v0 = _extract_metric(baseline_summary.get(eng), metric_key)
+        if v0 is not None:
+            observed_vals.append(v0)
+        for tp in merged_time_points:
+            vr = _extract_metric(tp["scores"].get(eng), metric_key)
+            if vr is not None:
+                observed_vals.append(vr)
+    max_obs = max(observed_vals) if observed_vals else 100.0
+    if preferred_y_max == 50 and max_obs <= 45.0:
+        y_max = 50
+        y_ticks = (0, 10, 20, 30, 40, 50)
+    else:
+        y_max = 100
+        y_ticks = (0, 25, 50, 75, 100)
 
-    for engine in all_engines:
-        has_repeat = any(
-            _extract_metric(tp["scores"].get(engine), metric_key) is not None
-            for tp in merged_time_points
+    def y_for(val):
+        clamped = max(0.0, min(float(y_max), float(val)))
+        return y_bottom - clamped * y_range / y_max
+
+    # Panel headers and subtle anchor backdrop (sharp square corners per style guide).
+    svg.append(
+        f'<rect x="{anchor_left}" y="{y_top}" width="{anchor_right - anchor_left}" '
+        f'height="{y_range}" fill="#161b22" opacity="0.65"/>'
+    )
+    svg.append(
+        f'<text x="{x_anchor}" y="83" fill="#8b949e" font-size="10" '
+        'font-weight="700" letter-spacing="0.6" text-anchor="middle">FIXED ANCHOR</text>'
+    )
+    svg.append(
+        f'<text x="{(repeat_left + repeat_right) / 2:g}" y="83" fill="#8b949e" '
+        'font-size="10" font-weight="700" letter-spacing="0.6" text-anchor="middle">'
+        'FRESH REPEAT BATCHES (10 NEW PASSAGES EACH - DIFFERENT SETS)</text>'
+    )
+    svg.append(
+        f'<line x1="{divider_x}" y1="74" x2="{divider_x}" y2="444" '
+        'stroke="#30363d" stroke-width="1.5" stroke-dasharray="4 4"/>'
+    )
+
+    # Horizontal gridlines across both panels (broken cleanly at the panel divider).
+    for pct in y_ticks:
+        y = y_for(pct)
+        dash = ' stroke-dasharray="3 3"' if pct > 0 else ""
+        stroke_col = "#30363d" if pct > 0 else "#484f58"
+        svg.append(
+            f'<line x1="{anchor_left}" y1="{y:g}" x2="{anchor_right}" y2="{y:g}" '
+            f'stroke="{stroke_col}" stroke-width="1"{dash}/>'
         )
-        pts = []
-        if has_repeat:
-            last_val = _extract_metric(baseline_summary.get(engine), metric_key)
-            for x, tp in zip(x_positions, merged_time_points):
-                val = _extract_metric(tp["scores"].get(engine), metric_key)
-                if val is not None:
-                    last_val = val
-                    pts.append((x, y_bottom - val * y_range / 100, val, True))
-                elif last_val is not None:
-                    pts.append((x, y_bottom - last_val * y_range / 100, last_val, False))
-        else:
-            val = _extract_metric(baseline_summary.get(engine), metric_key)
-            if val is not None:
-                y_val = y_bottom - val * y_range / 100
-                pts = [(x, y_val, val, False) for x in x_positions]
+        svg.append(
+            f'<line x1="{repeat_left}" y1="{y:g}" x2="{repeat_right}" y2="{y:g}" '
+            f'stroke="{stroke_col}" stroke-width="1"{dash}/>'
+        )
+        svg.append(
+            f'<text x="{anchor_left - 12}" y="{y + 4:g}" fill="#8b949e" '
+            f'font-size="11" text-anchor="end">{pct}%</text>'
+        )
 
-        if not pts:
+    n_pts = len(merged_time_points)
+    if n_pts == 1:
+        x_positions = [(repeat_x_start + repeat_x_end) / 2]
+    else:
+        step = (repeat_x_end - repeat_x_start) / (n_pts - 1)
+        x_positions = [repeat_x_start + i * step for i in range(n_pts)]
+
+    # Vertical gridlines & column headers (anchor + repeat batches).
+    svg.append(
+        f'<line x1="{x_anchor}" y1="{y_top}" x2="{x_anchor}" y2="{y_bottom}" '
+        'stroke="#21262d" stroke-width="1" stroke-dasharray="3 3"/>'
+    )
+    svg.append(
+        f'<text x="{x_anchor}" y="{y_bottom + 20}" fill="#f0f6fc" font-size="11" '
+        'font-weight="700" text-anchor="middle">v0.4 H-suite</text>'
+    )
+    svg.append(
+        f'<text x="{x_anchor}" y="{y_bottom + 34}" fill="#8b949e" font-size="10" '
+        f'text-anchor="middle">{html.escape(baseline_date)}</text>'
+    )
+    for x, tp in zip(x_positions, merged_time_points):
+        svg.append(
+            f'<line x1="{x:g}" y1="{y_top}" x2="{x:g}" y2="{y_bottom}" '
+            'stroke="#21262d" stroke-width="1" stroke-dasharray="3 3"/>'
+        )
+        svg.append(
+            f'<text x="{x:g}" y="{y_bottom + 20}" fill="#f0f6fc" font-size="11" '
+            f'font-weight="700" text-anchor="middle">{html.escape(tp["label"])}</text>'
+        )
+        svg.append(
+            f'<text x="{x:g}" y="{y_bottom + 34}" fill="#8b949e" font-size="10" '
+            f'text-anchor="middle">{html.escape(tp["date"])}</text>'
+        )
+
+    # Partition engines into retested vs anchor-only and collect measured repeat points only.
+    retested_engines = []
+    anchor_only_engines = []
+    engine_series = {}
+    for engine in all_engines:
+        base_val = _extract_metric(baseline_summary.get(engine), metric_key)
+        measured_pts = []
+        for idx, (x, tp) in enumerate(zip(x_positions, merged_time_points)):
+            val = _extract_metric(tp["scores"].get(engine), metric_key)
+            if val is not None:
+                measured_pts.append((idx, x, y_for(val), val, tp["short_tag"]))
+        if base_val is None and not measured_pts:
             continue
-        series_data[engine] = {"pts": pts, "has_repeat": has_repeat}
+        has_repeat = bool(measured_pts)
+        engine_series[engine] = {
+            "base_val": base_val,
+            "pts": measured_pts,
+            "has_repeat": has_repeat,
+        }
         if has_repeat:
             retested_engines.append(engine)
         else:
-            carried_engines.append(engine)
-        end_labels.append((engine, pts[-1][1]))
+            anchor_only_engines.append(engine)
 
-    adjusted_end_y = _spread_label_ys(end_labels, min_gap=15, y_min=y_top - 2, y_max=y_bottom + 2)
+    # Core cohort: engines measured across every repeat batch so the batch-difficulty
+    # average does not swing when lower-scoring or spelling-only tools enter/leave.
+    common_engines = [
+        eng
+        for eng in retested_engines
+        if len(engine_series[eng]["pts"]) == n_pts
+    ]
+    use_core_cohort = len(common_engines) >= 2
 
-    # Batch-difficulty reference: mean of the engines actually measured in each
-    # batch, drawn behind the engine series so it never obscures them. A faint
-    # band shows the min-max spread of that batch's engines.
-    batch_stats = []
-    for tp in merged_time_points:
-        vals = [
-            v for v in (_extract_metric(sc, metric_key) for sc in tp["scores"].values())
+    def _column_stats(scores_dict):
+        all_vals = [
+            v
+            for v in (_extract_metric(sc, metric_key) for sc in scores_dict.values())
             if v is not None
         ]
-        batch_stats.append(
-            (sum(vals) / len(vals), min(vals), max(vals), len(vals)) if vals else None
+        if not all_vals:
+            return None
+        if use_core_cohort:
+            core_vals = [
+                _extract_metric(scores_dict.get(eng), metric_key)
+                for eng in common_engines
+            ]
+            core_vals = [v for v in core_vals if v is not None]
+            avg = sum(core_vals) / len(core_vals) if core_vals else sum(all_vals) / len(all_vals)
+        else:
+            avg = sum(all_vals) / len(all_vals)
+        return avg, min(all_vals), max(all_vals), len(all_vals)
+
+    # Draw spread band + core-average ring on the v0.4 anchor column.
+    anchor_stat = _column_stats(baseline_summary)
+    anchor_count = _extract_batch_target_count(baseline_summary, metric_key)
+    if anchor_stat is not None:
+        a_avg, a_lo, a_hi, a_n = anchor_stat
+        y_hi, y_lo, y_avg = y_for(a_hi), y_for(a_lo), y_for(a_avg)
+        svg.append(
+            f'<rect x="{x_anchor - 10:g}" y="{y_hi:g}" width="20" height="{max(1.0, y_lo - y_hi):g}" '
+            'fill="#8b949e" opacity="0.12"/>'
         )
-    for x, stat in zip(x_positions, batch_stats):
+        svg.append(
+            f'<line x1="{x_anchor - 10:g}" y1="{y_hi:g}" x2="{x_anchor + 10:g}" y2="{y_hi:g}" '
+            'stroke="#8b949e" stroke-width="1" opacity="0.5"/>'
+        )
+        svg.append(
+            f'<line x1="{x_anchor - 10:g}" y1="{y_lo:g}" x2="{x_anchor + 10:g}" y2="{y_lo:g}" '
+            'stroke="#8b949e" stroke-width="1" opacity="0.5"/>'
+        )
+        svg.append(
+            f'<circle cx="{x_anchor:g}" cy="{y_avg:g}" r="3.2" fill="none" '
+            'stroke="#8b949e" stroke-width="1.4"/>'
+        )
+        avg_prefix = "core" if use_core_cohort else "avg"
+        svg.append(
+            f'<text x="{x_anchor}" y="{y_bottom + 48}" fill="#8b949e" font-size="9.5" '
+            f'text-anchor="middle">{avg_prefix} {a_avg:.1f} | n={a_n}</text>'
+        )
+        count_lbl = _short_count_label(anchor_count, metric_key)
+        if count_lbl:
+            svg.append(
+                f'<text x="{x_anchor}" y="{y_bottom + 61}" fill="#6e7681" font-size="9" '
+                f'text-anchor="middle">{html.escape(count_lbl)}</text>'
+            )
+
+    # Draw spread bands + consistent core-average line across repeat batches.
+    batch_stats = [_column_stats(tp["scores"]) for tp in merged_time_points]
+    for x, stat, tp in zip(x_positions, batch_stats, merged_time_points):
         if stat is None:
             continue
-        _mean, lo, hi, _n = stat
-        y_hi = y_bottom - hi * y_range / 100
-        y_lo = y_bottom - lo * y_range / 100
+        mean, lo, hi, n = stat
+        y_hi, y_lo = y_for(hi), y_for(lo)
         svg.append(
-            f'<rect x="{x - 9:g}" y="{y_hi:g}" width="18" height="{y_lo - y_hi:g}" '
-            'fill="#8b949e" opacity="0.10"/>'
+            f'<rect x="{x - 10:g}" y="{y_hi:g}" width="20" height="{max(1.0, y_lo - y_hi):g}" '
+            'fill="#8b949e" opacity="0.11"/>'
         )
         svg.append(
-            f'<line x1="{x - 9:g}" y1="{y_hi:g}" x2="{x + 9:g}" y2="{y_hi:g}" '
+            f'<line x1="{x - 10:g}" y1="{y_hi:g}" x2="{x + 10:g}" y2="{y_hi:g}" '
             'stroke="#8b949e" stroke-width="1" opacity="0.5"/>'
         )
         svg.append(
-            f'<line x1="{x - 9:g}" y1="{y_lo:g}" x2="{x + 9:g}" y2="{y_lo:g}" '
+            f'<line x1="{x - 10:g}" y1="{y_lo:g}" x2="{x + 10:g}" y2="{y_lo:g}" '
             'stroke="#8b949e" stroke-width="1" opacity="0.5"/>'
         )
+        avg_prefix = "core" if use_core_cohort else "avg"
+        svg.append(
+            f'<text x="{x:g}" y="{y_bottom + 48}" fill="#8b949e" font-size="9.5" '
+            f'text-anchor="middle">{avg_prefix} {mean:.1f} | n={n}</text>'
+        )
+        batch_count = _extract_batch_target_count(tp["scores"], metric_key)
+        count_lbl = _short_count_label(batch_count, metric_key)
+        if count_lbl:
+            svg.append(
+                f'<text x="{x:g}" y="{y_bottom + 61}" fill="#6e7681" font-size="9" '
+                f'text-anchor="middle">{html.escape(count_lbl)}</text>'
+            )
+
     mean_pts = [
-        (x, y_bottom - stat[0] * y_range / 100)
+        (x, y_for(stat[0]))
         for x, stat in zip(x_positions, batch_stats)
         if stat is not None
     ]
     for (x1, y1), (x2, y2) in zip(mean_pts, mean_pts[1:]):
         svg.append(
             f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" '
-            'stroke="#8b949e" stroke-width="1.4" stroke-dasharray="2 4" opacity="0.85"/>'
+            'stroke="#8b949e" stroke-width="1.4" stroke-dasharray="2 4" opacity="0.8"/>'
         )
     for x, y in mean_pts:
         svg.append(
-            f'<circle cx="{x:g}" cy="{y:g}" r="3" fill="none" '
+            f'<circle cx="{x:g}" cy="{y:g}" r="3.2" fill="none" '
             'stroke="#8b949e" stroke-width="1.4"/>'
         )
-    for x, stat in zip(x_positions, batch_stats):
-        if stat is None:
-            continue
-        mean, _lo, _hi, n = stat
-        svg.append(
-            f'<text x="{x:g}" y="{y_bottom + 54}" fill="#8b949e" font-size="9.5" '
-            f'text-anchor="middle">avg {mean:.1f} | n={n}</text>'
-        )
 
-    # Draw carried-forward reference series first so active retested lines sit on top
-    for engine in carried_engines + retested_engines:
-        info = series_data[engine]
-        pts = info["pts"]
+    # Compute small tie-breaking x-offsets inside each column so coincident markers never hide.
+    anchor_items = [
+        (eng, y_for(info["base_val"]))
+        for eng, info in engine_series.items()
+        if info["base_val"] is not None
+    ]
+    anchor_x_offsets = _cluster_x_offsets(anchor_items, y_threshold=9.0, step=12.5)
+
+    repeat_x_offsets = []
+    for batch_idx in range(n_pts):
+        col_items = []
+        for eng in retested_engines:
+            for pt_idx, _x, y_pt, _val, _tag in engine_series[eng]["pts"]:
+                if pt_idx == batch_idx:
+                    col_items.append((eng, y_pt))
+        repeat_x_offsets.append(_cluster_x_offsets(col_items, y_threshold=6.0, step=9.0))
+
+    # Draw measured repeat segments first (lines join each marker centre cleanly).
+    for engine in retested_engines:
+        pts = engine_series[engine]["pts"]
         color = CURRENT_ENGINE_COLORS.get(
             engine, EXTRA_ENGINE_COLORS.get(engine, "#8b949e")
         )
-        for (x1, y1, _v1, _m1), (x2, y2, _v2, m2) in zip(pts, pts[1:]):
-            if m2 and info["has_repeat"]:
+        style = _engine_line_style(engine)
+        dash_attr = f' stroke-dasharray="{style["dash"]}"' if style["dash"] else ""
+        for (i1, x1, y1, _v1, _t1), (i2, x2, y2, _v2, _t2) in zip(pts, pts[1:]):
+            mx1 = x1 + repeat_x_offsets[i1].get(engine, 0.0)
+            mx2 = x2 + repeat_x_offsets[i2].get(engine, 0.0)
+            if i2 == i1 + 1:
                 svg.append(
-                    f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" '
-                    f'stroke="{color}" stroke-width="2.8"/>'
+                    f'<line x1="{mx1:g}" y1="{y1:g}" x2="{mx2:g}" y2="{y2:g}" '
+                    f'stroke="{color}" stroke-width="2.6"{dash_attr}/>'
                 )
             else:
+                # Skipped intermediate batch(es): faint bridge without faking intermediate points.
                 svg.append(
-                    f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" '
-                    f'stroke="{color}" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55"/>'
+                    f'<line x1="{mx1:g}" y1="{y1:g}" x2="{mx2:g}" y2="{y2:g}" '
+                    f'stroke="{color}" stroke-width="1.5" stroke-dasharray="2 4" opacity="0.4"/>'
                 )
 
-        for idx, (x, y, val, measured) in enumerate(pts):
-            if measured:
-                svg.append(
-                    f'<circle cx="{x:g}" cy="{y:g}" r="5" fill="{color}" '
-                    'stroke="#0d1117" stroke-width="1.5"/>'
-                )
-            else:
-                svg.append(
-                    f'<circle cx="{x:g}" cy="{y:g}" r="4.5" fill="#0d1117" '
-                    f'stroke="{color}" stroke-width="1.8" opacity="0.75"/>'
-                )
-            if idx == len(pts) - 1:
-                ly = adjusted_end_y[engine]
-                suffix = "" if measured else "*"
-                opacity_attr = "" if measured else ' opacity="0.8"'
-                svg.append(
-                    f'<text x="{x + 12:g}" y="{ly + 4:g}" fill="{color}" font-size="11" '
-                    f'font-weight="700"{opacity_attr}>{val:.1f}%{suffix}</text>'
-                )
+    # Draw v0.4 anchor markers (filled for retested engines, hollow for anchor-only tools).
+    for engine in anchor_only_engines + retested_engines:
+        info = engine_series[engine]
+        if info["base_val"] is None:
+            continue
+        color = CURRENT_ENGINE_COLORS.get(
+            engine, EXTRA_ENGINE_COLORS.get(engine, "#8b949e")
+        )
+        style = _engine_line_style(engine)
+        mx = x_anchor + anchor_x_offsets.get(engine, 0.0)
+        my = y_for(info["base_val"])
+        svg.append(_marker_svg(style["marker"], mx, my, color, filled=info["has_repeat"]))
 
-    # Right-side legend box with generous padding so text never clips
+    # Draw measured repeat markers and collect latest-batch right-edge labels.
+    latest_batch_idx = n_pts - 1
+    latest_end_labels = []
+    for engine in retested_engines:
+        pts = engine_series[engine]["pts"]
+        color = CURRENT_ENGINE_COLORS.get(
+            engine, EXTRA_ENGINE_COLORS.get(engine, "#8b949e")
+        )
+        style = _engine_line_style(engine)
+        for batch_idx, x, y, val, _tag in pts:
+            mx = x + repeat_x_offsets[batch_idx].get(engine, 0.0)
+            svg.append(_marker_svg(style["marker"], mx, y, color, filled=True))
+            if batch_idx == latest_batch_idx:
+                latest_end_labels.append((engine, y, val, color))
+
+    adjusted_end_y = _spread_label_ys(
+        [(eng, y) for eng, y, _val, _col in latest_end_labels],
+        min_gap=16,
+        y_min=y_top + 4,
+        y_max=y_bottom - 4,
+    )
+    for engine, _y, val, color in latest_end_labels:
+        ly = adjusted_end_y[engine]
+        svg.append(
+            f'<text x="{repeat_x_end + 14:g}" y="{ly + 4:g}" fill="{color}" '
+            f'font-size="11.5" font-weight="700">{val:.1f}%</text>'
+        )
+
+    # Right-side scorecard legend (sharp square corners, aligned flush with plot top/bottom).
+    legend_x, legend_w = 812, 388
+    legend_top, legend_h = y_top, y_range
+    col_v04_x = 1104
+    col_latest_x = 1188
+
     svg.append(
-        '<rect x="810" y="88" width="345" height="282" rx="6" fill="#161b22" '
+        f'<rect x="{legend_x}" y="{legend_top}" width="{legend_w}" height="{legend_h}" '
+        'fill="#161b22" stroke="#30363d" stroke-width="1"/>'
+    )
+    svg.append(
+        f'<text x="{legend_x + 14}" y="{legend_top + 18}" fill="#f0f6fc" '
+        'font-size="10" font-weight="700" letter-spacing="0.4">RETESTED ON REPEATS</text>'
+    )
+    svg.append(
+        f'<text x="{col_v04_x}" y="{legend_top + 18}" fill="#8b949e" '
+        'font-size="10" font-weight="700" text-anchor="end">v0.4</text>'
+    )
+    svg.append(
+        f'<text x="{col_latest_x}" y="{legend_top + 18}" fill="#8b949e" '
+        'font-size="10" font-weight="700" text-anchor="end">Latest</text>'
+    )
+    svg.append(
+        f'<line x1="{legend_x + 12}" y1="{legend_top + 25}" '
+        f'x2="{legend_x + legend_w - 12}" y2="{legend_top + 25}" '
         'stroke="#30363d" stroke-width="1"/>'
     )
-    ly = 110
-    svg.append(
-        f'<text x="826" y="{ly}" fill="#f0f6fc" font-size="11" font-weight="700">'
-        'Retested on fresh batches (solid)</text>'
-    )
-    ly += 22
-    for engine in retested_engines:
+
+    def _retested_sort_key(eng):
+        last_idx, _x, _y, last_val, _tag = engine_series[eng]["pts"][-1]
+        score_key = last_val if lower_is_better else -last_val
+        return (-last_idx, score_key, eng)
+
+    def _anchor_sort_key(eng):
+        val = engine_series[eng]["base_val"]
+        if val is None:
+            return (1, 0.0, eng)
+        return (0, val if lower_is_better else -val, eng)
+
+    ordered_retested = sorted(retested_engines, key=_retested_sort_key)
+    ordered_anchor_only = sorted(anchor_only_engines, key=_anchor_sort_key)
+
+    ly = legend_top + 43
+    for engine in ordered_retested:
+        info = engine_series[engine]
         color = CURRENT_ENGINE_COLORS.get(
             engine, EXTRA_ENGINE_COLORS.get(engine, "#8b949e")
         )
+        style = _engine_line_style(engine)
+        dash_attr = f' stroke-dasharray="{style["dash"]}"' if style["dash"] else ""
         label = (
             "LanguageTool API / Web"
             if engine == "LanguageTool API"
             else engine
         )
         svg.append(
-            f'<line x1="826" y1="{ly}" x2="850" y2="{ly}" stroke="{color}" stroke-width="2.8"/>'
+            f'<line x1="{legend_x + 14}" y1="{ly}" x2="{legend_x + 42}" y2="{ly}" '
+            f'stroke="{color}" stroke-width="2.6"{dash_attr}/>'
         )
-        svg.append(f'<circle cx="838" cy="{ly}" r="4" fill="{color}"/>')
         svg.append(
-            f'<text x="860" y="{ly + 4}" fill="#f0f6fc" font-size="11">{html.escape(label)}</text>'
+            _marker_svg(style["marker"], legend_x + 28, ly, color, filled=True, size=4.2)
         )
-        ly += 24
+        svg.append(
+            f'<text x="{legend_x + 50}" y="{ly + 4}" fill="#f0f6fc" font-size="10.5">'
+            f'{html.escape(label)}</text>'
+        )
+        base_str = f'{info["base_val"]:.1f}%' if info["base_val"] is not None else "--"
+        svg.append(
+            f'<text x="{col_v04_x}" y="{ly + 4}" fill="#8b949e" font-size="10.5" '
+            f'text-anchor="end">{base_str}</text>'
+        )
+        _idx, _x, _y, last_val, last_tag = info["pts"][-1]
+        svg.append(
+            f'<text x="{col_latest_x}" y="{ly + 4}" fill="{color}" font-size="10.5" '
+            f'font-weight="700" text-anchor="end">{last_val:.1f}% '
+            f'<tspan fill="#8b949e" font-weight="400" font-size="9.5">({html.escape(last_tag)})</tspan></text>'
+        )
+        ly += 25
 
-    ly += 10
+    if ordered_anchor_only:
+        div_y = ly - 7
+        svg.append(
+            f'<line x1="{legend_x + 12}" y1="{div_y}" '
+            f'x2="{legend_x + legend_w - 12}" y2="{div_y}" '
+            'stroke="#21262d" stroke-width="1"/>'
+        )
+        ly = div_y + 18
+        svg.append(
+            f'<text x="{legend_x + 14}" y="{ly}" fill="#8b949e" font-size="9.5" '
+            'font-weight="700" letter-spacing="0.4">V0.4 ANCHOR ONLY (NOT RETESTED)</text>'
+        )
+        ly += 21
+        for engine in ordered_anchor_only:
+            info = engine_series[engine]
+            color = CURRENT_ENGINE_COLORS.get(engine, "#8b949e")
+            style = _engine_line_style(engine)
+            display_name = (
+                engine
+                if full_legend_names
+                else engine.replace(" Free Grammar Checker", "")
+                .replace(" Grammar Checker", "")
+                .replace(" Free Web Checker", " (Web)")
+            )
+            svg.append(
+                _marker_svg(
+                    style["marker"], legend_x + 28, ly, color, filled=False, size=4.2
+                )
+            )
+            svg.append(
+                f'<text x="{legend_x + 50}" y="{ly + 4}" fill="#c9d1d9" font-size="10.5">'
+                f'{html.escape(display_name)}</text>'
+            )
+            base_str = f'{info["base_val"]:.1f}%' if info["base_val"] is not None else "--"
+            svg.append(
+                f'<text x="{col_v04_x}" y="{ly + 4}" fill="{color}" font-size="10.5" '
+                f'font-weight="700" text-anchor="end">{base_str}</text>'
+            )
+            svg.append(
+                f'<text x="{col_latest_x}" y="{ly + 4}" fill="#6e7681" font-size="10.5" '
+                'text-anchor="end">--</text>'
+            )
+            ly += 23
+
+    # Reference row pinned near bottom of legend box.
+    ref_div_y = legend_top + legend_h - 36
+    ref_y = legend_top + legend_h - 17
     svg.append(
-        f'<text x="826" y="{ly}" fill="#8b949e" font-size="11" font-weight="700">'
-        f'Carried forward from {html.escape(baseline_date)}*</text>'
+        f'<line x1="{legend_x + 12}" y1="{ref_div_y}" '
+        f'x2="{legend_x + legend_w - 12}" y2="{ref_div_y}" '
+        'stroke="#21262d" stroke-width="1"/>'
     )
-    ly += 14
     svg.append(
-        f'<text x="826" y="{ly}" fill="#8b949e" font-size="9.5">'
-        '(dashed reference; not retested yet)</text>'
+        f'<rect x="{legend_x + 18}" y="{ref_y - 7}" width="10" height="14" '
+        'fill="#8b949e" opacity="0.22" stroke="#8b949e" stroke-width="0.8"/>'
     )
-    ly += 20
-    for engine in carried_engines:
-        color = CURRENT_ENGINE_COLORS.get(engine, "#8b949e")
-        display_name = (
-            engine
-            if full_legend_names
-            else engine.replace(" Free Grammar Checker", "")
-            .replace(" Grammar Checker", "")
-            .replace(" Free Web Checker", " (Web)")
+    svg.append(
+        f'<line x1="{legend_x + 14}" y1="{ref_y}" x2="{legend_x + 42}" y2="{ref_y}" '
+        'stroke="#8b949e" stroke-width="1.4" stroke-dasharray="2 3" opacity="0.85"/>'
+    )
+    svg.append(
+        f'<circle cx="{legend_x + 28}" cy="{ref_y}" r="3" fill="#161b22" '
+        'stroke="#8b949e" stroke-width="1.4"/>'
+    )
+    ref_label = (
+        f"Batch spread (n) & {len(common_engines)}-engine core avg"
+        if use_core_cohort
+        else "Batch spread (n) & batch mean"
+    )
+    svg.append(
+        f'<text x="{legend_x + 50}" y="{ref_y + 4}" fill="#8b949e" font-size="10">'
+        f'{html.escape(ref_label)}</text>'
+    )
+
+    # Bottom separator rule and clean, non-overlapping footnote + tolerance column.
+    rule_y = y_bottom + 74
+    svg.append(
+        f'<line x1="36" y1="{rule_y}" x2="{width - 20}" y2="{rule_y}" '
+        'stroke="#21262d" stroke-width="1"/>'
+    )
+    if use_core_cohort:
+        core_names = ", ".join(_short_engine_name(e) for e in common_engines)
+        core_phrase = (
+            f"Gray band = batch spread; dotted line = {len(common_engines)}-engine "
+            f"core average ({core_names})."
         )
-        svg.append(
-            f'<line x1="826" y1="{ly}" x2="850" y2="{ly}" stroke="{color}" '
-            'stroke-width="1.8" stroke-dasharray="4 3" opacity="0.7"/>'
-        )
-        svg.append(
-            f'<circle cx="838" cy="{ly}" r="3.8" fill="#0d1117" stroke="{color}" stroke-width="1.5"/>'
-        )
-        svg.append(
-            f'<text x="860" y="{ly + 4}" fill="#c9d1d9" font-size="10.5">'
-            f'{html.escape(display_name)}</text>'
-        )
-        ly += 22
+    else:
+        core_phrase = "Gray band = batch spread; dotted line = batch average."
 
     footnote = (
-        "*Dashed engine lines carry forward the last measured v0.4 H-suite score "
-        "as a reference only; solid lines track fresh repeat batches. The gray "
-        "dashed line is the mean of the engines tested in each batch (gray band "
-        "= that batch's engine spread); batches use different passages, so "
-        "compare engines within a batch rather than reading batch-to-batch "
-        "moves as trends."
+        "Left panel shows the v0.4 fixed anchor (hollow markers = anchor-only tools not "
+        "yet retested). Right panel plots measured repeat runs only with no carry-forward "
+        "lines (TextGears switched from /spelling to /correct in v2). "
+        f"{core_phrase} Batches use different passages: compare engines within each batch."
     )
-    footnote_lines = _wrap_text(footnote, max_chars=148)
-    line_height = 16
-    first_y = height - 14 - (len(footnote_lines) - 1) * line_height
+    footnote_lines = _wrap_text(footnote, max_chars=132)
+    first_y = rule_y + 18
     for i, line in enumerate(footnote_lines):
         svg.append(
-            f'<text x="36" y="{first_y + i * line_height}" fill="#8b949e" '
-            f'font-size="10.5" text-anchor="start">{html.escape(line)}</text>'
+            f'<text x="36" y="{first_y + i * 15}" fill="#8b949e" '
+            f'font-size="10" text-anchor="start">{html.escape(line)}</text>'
         )
     tolerance_svg = html.escape(tolerance_note).replace("+/-", "&#177;")
     svg.append(
-        f'<text x="{width - 24}" y="{height - 14}" fill="#c9d1d9" font-size="10.5" '
+        f'<text x="{width - 20}" y="{first_y}" fill="#c9d1d9" font-size="10.5" '
         f'font-weight="600" text-anchor="end">{tolerance_svg}</text>'
+    )
+    svg.append(
+        f'<text x="{width - 20}" y="{first_y + 16}" fill="#6e7681" font-size="9.5" '
+        'text-anchor="end">Unique colour, shape &amp; dash per engine</text>'
     )
     _write_svg(filename, svg)
 
 
 def build_weekly_history_chart(baseline_summary, history_path=WEEKLY_HISTORY_PATH):
-    """Generate time-based line charts for overall composite and each v0.4 pillar."""
+    """Generate time-based two-panel charts for overall composite and each v0.4 pillar."""
     path = Path(history_path)
     if not path.exists():
         return
@@ -1332,34 +1749,39 @@ def build_weekly_history_chart(baseline_summary, history_path=WEEKLY_HISTORY_PAT
     if not entries:
         return
 
+    site_range = _format_count_range(entries, "quality_composite", "sites")
+    spell_range = _format_count_range(entries, "spelling_accuracy", "targets")
+    gram_range = _format_count_range(entries, "grammar_accuracy", "targets")
+    voice_range = _format_count_range(entries, "voice_preservation", "passages")
+
     charts = (
         (
             "h_suite_weekly_history.svg",
             "QUALITY COMPOSITE OVER TIME (ALL COMPETITORS)",
-            "v0.4 H-suite baseline + fresh 10-passage repeat runs (43.75% spelling, 31.25% grammar, 25% voice)",
+            "v0.4 fixed anchor (left) separated from fresh 10-passage repeat batches (right) | 43.75% spelling, 31.25% grammar, 25% voice",
             "quality_composite",
-            "Typical tolerance: ~+/-5% (n=61 sites)",
+            f"Typical tolerance: ~+/-5% ({site_range})",
         ),
         (
             "h_suite_history_spelling.svg",
             "PILLAR 1: SPELLING ACCURACY OVER TIME",
-            "Target spelling fix rate across v0.4 H-suite and fresh repeat batches (49 spelling targets per batch)",
+            f"Target spelling fix rate | v0.4 anchor (left) vs. fresh repeat batches (right; {spell_range} per batch)",
             "spelling_accuracy",
-            "Typical tolerance: ~+/-6% (n=49 targets)",
+            f"Typical tolerance: ~+/-6% ({spell_range})",
         ),
         (
             "h_suite_history_grammar.svg",
             "PILLAR 2: GRAMMAR ACCURACY OVER TIME",
-            "Target grammar fix rate across v0.4 H-suite and fresh repeat batches (12 grammar targets per batch)",
+            f"Target grammar fix rate | v0.4 anchor (left) vs. fresh repeat batches (right; {gram_range} per batch)",
             "grammar_accuracy",
-            "Typical tolerance: ~+/-12% (small sample, n=12)",
+            f"Typical tolerance: ~+/-12% (small sample, {gram_range})",
         ),
         (
             "h_suite_history_voice.svg",
             "PILLAR 3: VOICE PRESERVATION OVER TIME",
-            "Writer voice retention across v0.4 H-suite and fresh repeat batches (slang, tone, anti-over-editing)",
+            "Writer voice retention (slang, tone, anti-over-editing) | v0.4 anchor (left) vs. fresh repeat batches (right)",
             "voice_preservation",
-            "Typical tolerance: ~+/-6% (n=10 passages)",
+            f"Typical tolerance: ~+/-6% ({voice_range})",
         ),
     )
     for filename, title, subtitle, metric_key, tolerance_note in charts:
@@ -1370,6 +1792,7 @@ def build_weekly_history_chart(baseline_summary, history_path=WEEKLY_HISTORY_PAT
             metric_key,
             baseline_summary,
             entries,
+            full_legend_names=True,
             tolerance_note=tolerance_note,
         )
 

@@ -5,9 +5,9 @@ protocol. A separate v0.4 H-suite repeat series is now being tracked for fresh
 10-passage batches; completed rounds (`h-suite-repeat-v1`,
 `h-suite-repeat-v2`, `h-suite-repeat-v3`, and `h-suite-repeat-v4`) are logged in
 [`../raw_results/h_suite_weekly_history.json`](../raw_results/h_suite_weekly_history.json)
-and plotted as time-based line graphs by `generate_charts.py` (with solid lines
-for retested engines and dashed carry-forward reference lines for engines last
-measured on the `2026-11-14` v0.4 H-suite). The v0.4 pillar bar chart
+and plotted by `generate_charts.py` as two-panel charts separating the
+`2026-11-14` v0.4 H-suite fixed anchor (left) from measured fresh repeat
+batches (right), with no carry-forward lines across unmeasured batches. The v0.4 pillar bar chart
 (`assets/pillars_breakdown.svg`) also shows the snapshot date and 95% confidence
 intervals (`n=49` Spelling, `n=12` Grammar, `n=10` Voice passages).
 
