@@ -50,14 +50,14 @@ rather than treating any single run as a permanent ranking.
 
 ### Fresh repeat runs log (`raw_results/h_suite_weekly_history.json`)
 
-| Batch | Date | BCorrect (FMM) | TextGears API | DeepL Write (web) | LanguageTool (web) | JSpell |
+| Batch | Date | BCorrect (FMM) | TextGears API | DeepL Write (web) | LanguageTool (API / web) | JSpell |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `h-suite-repeat-v1` | 2026-11-16 | 59.2% | 49.0% | 83.0% | n/a | Blocked (API 403) |
-| `h-suite-repeat-v2` | 2026-11-19 | 75.0% | 71.6% | 77.5% | 61.2% | Pending web run / API 403 |
-| `h-suite-repeat-v3` | 2026-11-29 | 73.8% | 69.9% | 76.7% | 67.2% | 52.3% (web) / API 403 |
-| `h-suite-repeat-v4` | 2026-12-16 | 59.7% | 88.7% | 85.7% | n/a | Blocked (API 403) |
+| `h-suite-repeat-v2` | 2026-11-19 | 75.0% | 71.6% | 77.5% | 61.2% (web) | Pending web run / API 403 |
+| `h-suite-repeat-v3` | 2026-11-29 | 73.8% | 69.9% | 76.7% | 67.2% (web) | 52.3% (web) / API 403 |
+| `h-suite-repeat-v4` | 2026-12-16 | 59.7% | 88.7% | 85.7% | 55.5% (API) | 56.9% (web) / API 403 |
 
-*Notes: Each batch uses 10 brand-new passages (47-49 spelling + 9-12 grammar targets; 56-61 correction sites), so cross-batch moves are descriptive snapshots, not a controlled week-to-week test. TextGears used its `/spelling` endpoint on `v1` and switched to `/correct` (spelling + grammar) starting on `v2`; DeepL Write's `v2`/`v3` web runs defaulted to UK English (`harbour`, `crowd were`; `organised`, `smoulder`), and its `v4` web run also returned UK English (`colour`, `carburettors`, `tyres`, `mould`). LanguageTool web auto-detected Canadian English (`en-CA`) on the `v3` passages. JSpell's free web checker is spelling-only and was run under a one-shot policy (first suggested replacement per flagged word); its Cloud API remains blocked (HTTP 403).*
+*Notes: Each batch uses 10 brand-new passages (47-49 spelling + 9-12 grammar targets; 56-61 correction sites), so cross-batch moves are descriptive snapshots, not a controlled week-to-week test. TextGears used its `/spelling` endpoint on `v1` and switched to `/correct` (spelling + grammar) starting on `v2`; DeepL Write's `v2`/`v3` web runs defaulted to UK English (`harbour`, `crowd were`; `organised`, `smoulder`), and its `v4` web run also returned UK English (`colour`, `carburettors`, `tyres`, `mould`). LanguageTool web auto-detected Canadian English (`en-CA`) on the `v3` passages, and `v4` used the free public `LanguageTool API` (`6.9-SNAPSHOT`, `en-US`, one-shot first suggestion). JSpell's free web checker is spelling-only and was run under a one-shot policy (first suggested replacement per flagged word) on `v3` and `v4`; its Cloud API remains blocked (HTTP 403).*
 
 **All engines are tested at their free tier only** - free API plans and free web demos, exactly as a regular user would get them. We do not test paid tiers (e.g. Grammarly Pro, DeepL Pro), and results say nothing about what those versions would score. Passage length is also capped by the shortest free-tier limit (BCorrect's free API), which is why batches stay at 10 short passages.
 

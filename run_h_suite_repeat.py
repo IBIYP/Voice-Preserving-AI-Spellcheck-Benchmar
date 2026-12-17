@@ -33,8 +33,10 @@ WEEKLY_HISTORY_PATH = ROOT / "raw_results" / "h_suite_weekly_history.json"
 BCORRECT_URL = "https://bcorrect-api.fly.dev/api/v1/check"
 TEXTGEARS_HOST = "textgears-textgears-v1.p.rapidapi.com"
 TEXTGEARS_URL = f"https://{TEXTGEARS_HOST}/correct"
+LANGUAGETOOL_URL = "https://api.languagetool.org/v2/check"
 JSPELL_ENGINE = "JSpell Cloud Spell Check API"
 JSPELL_WEB_ENGINE = "JSpell Free Web Checker"
+LANGUAGETOOL_API_ENGINE = "LanguageTool API"
 LANGUAGETOOL_WEB_ENGINE = "LanguageTool (Web)"
 DEEPL_ENGINE = "DeepL Write"
 ENGINE_NAMES = ("BCorrect (FMM)", "TextGears API", JSPELL_ENGINE)
@@ -302,6 +304,71 @@ def _request_textgears(text, api_key):
     }
 
 
+def apply_languagetool_matches(text, matches):
+    if not isinstance(matches, list):
+        raise ValueError("LanguageTool response matches must be a list")
+    checked = []
+    for match in matches:
+        if not isinstance(match, dict):
+            raise ValueError("LanguageTool returned a malformed match")
+        offset = match.get("offset")
+        length = match.get("length")
+        replacements = match.get("replacements", [])
+        if (
+            type(offset) is not int
+            or type(length) is not int
+            or offset < 0
+            or length < 0
+            or offset + length > len(text)
+            or not isinstance(replacements, list)
+        ):
+            raise ValueError("LanguageTool returned invalid correction details")
+        if not replacements:
+            continue
+        first = replacements[0]
+        value = first.get("value") if isinstance(first, dict) else None
+        if not isinstance(value, str):
+            continue
+        checked.append((offset, length, value))
+
+    ordered = sorted(checked, key=lambda item: (item[0], item[1]))
+    non_overlapping = []
+    last_end = -1
+    for offset, length, replacement in ordered:
+        if offset < last_end:
+            continue
+        non_overlapping.append((offset, length, replacement))
+        last_end = offset + length
+
+    corrected = text
+    for offset, length, replacement in reversed(non_overlapping):
+        corrected = corrected[:offset] + replacement + corrected[offset + length:]
+    return corrected
+
+
+def _request_languagetool(text, language="en-US"):
+    body = urlencode({"text": text, "language": language}).encode("utf-8")
+    payload, elapsed, started, completed, status = _request_json(
+        LANGUAGETOOL_URL,
+        {
+            "Accept": "application/json",
+            "Content-Type": "application/x-www-form-urlencoded",
+        },
+        data=body,
+        redactions=(text,),
+    )
+    if status != 200:
+        raise RuntimeError(f"LanguageTool returned unexpected HTTP status {status}")
+    corrected = apply_languagetool_matches(text, payload.get("matches", []))
+    return {
+        "text": corrected,
+        "latency_ms": elapsed,
+        "request_started_at_utc": started,
+        "request_completed_at_utc": completed,
+        "provider_response": payload,
+    }
+
+
 def _request_jspell(text, api_key):
     started = datetime.now(timezone.utc).isoformat()
     start_clock = time.perf_counter()
@@ -503,6 +570,7 @@ def _available_repeat_engines(outputs):
     for optional_engine in (
         JSPELL_ENGINE,
         JSPELL_WEB_ENGINE,
+        LANGUAGETOOL_API_ENGINE,
         LANGUAGETOOL_WEB_ENGINE,
         DEEPL_ENGINE,
     ):

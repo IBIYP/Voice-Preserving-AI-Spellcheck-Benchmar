@@ -198,35 +198,33 @@ class CurrentChartTests(unittest.TestCase):
         namespace = {"svg": "http://www.w3.org/2000/svg"}
         lines = quality_root.findall("svg:line", namespace)
 
-        # Anchor-only engines (Grammarly, Sapling) must never have plotted lines in the repeat panel.
-        anchor_only_colors = {
-            generate_charts.CURRENT_ENGINE_COLORS["Grammarly Free Grammar Checker"],
-            generate_charts.CURRENT_ENGINE_COLORS["Sapling Grammar Checker"],
-        }
-        repeat_panel_lines = [
-            el for el in lines
-            if el.attrib.get("stroke") in anchor_only_colors
-            and float(el.attrib["x1"]) < 800
-        ]
-        self.assertEqual(repeat_panel_lines, [])
+        # Verify each retested engine has only segments between actually measured batches (no carry-forward).
+        history = json.loads(
+            generate_charts.WEEKLY_HISTORY_PATH.read_text(encoding="utf-8")
+        )["entries"]
+        aliases = {"LanguageTool (Web)": "LanguageTool API"}
+        measured_counts = {eng: 0 for eng in generate_charts.CURRENT_ENGINE_COLORS}
+        for entry in history:
+            seen_in_batch = {
+                aliases.get(eng, eng)
+                for eng in entry.get("provider_scores", {})
+            }
+            for eng in seen_in_batch:
+                if eng in measured_counts:
+                    measured_counts[eng] += 1
 
-        # JSpell was only measured in repeat-v3, so it must have 0 repeat plot lines.
-        jspell_color = generate_charts.CURRENT_ENGINE_COLORS["JSpell Free Web Checker"]
-        jspell_plot_lines = [
-            el for el in lines
-            if el.attrib.get("stroke") == jspell_color
-            and float(el.attrib["x1"]) < 800
-        ]
-        self.assertEqual(jspell_plot_lines, [])
-
-        # LanguageTool was measured in repeat-v2 and repeat-v3 only -> exactly 1 plot segment.
-        lt_color = generate_charts.CURRENT_ENGINE_COLORS["LanguageTool API"]
-        lt_plot_lines = [
-            el for el in lines
-            if el.attrib.get("stroke") == lt_color
-            and float(el.attrib["x1"]) < 800
-        ]
-        self.assertEqual(len(lt_plot_lines), 1)
+        for eng, count in measured_counts.items():
+            color = generate_charts.CURRENT_ENGINE_COLORS[eng]
+            plot_lines = [
+                el for el in lines
+                if el.attrib.get("stroke") == color
+                and float(el.attrib["x1"]) < 800
+            ]
+            self.assertEqual(
+                len(plot_lines),
+                max(0, count - 1),
+                f"{eng} segment count mismatch",
+            )
 
         # Dynamic site range and sharp square corners (no rounded legend cards).
         self.assertIn("FIXED ANCHOR", quality_text)

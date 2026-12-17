@@ -60,10 +60,10 @@
 <line x1="566" y1="285.144" x2="586" y2="285.144" stroke="#8b949e" stroke-width="1" opacity="0.5"/>
 <text x="576" y="428" fill="#8b949e" font-size="9.5" text-anchor="middle">core 21.7 | n=5</text>
 <text x="576" y="441" fill="#6e7681" font-size="9" text-anchor="middle">60 sites</text>
-<rect x="706" y="288.552" width="20" height="20.448" fill="#8b949e" opacity="0.11"/>
-<line x1="706" y1="288.552" x2="726" y2="288.552" stroke="#8b949e" stroke-width="1" opacity="0.5"/>
+<rect x="706" y="238" width="20" height="71" fill="#8b949e" opacity="0.11"/>
+<line x1="706" y1="238" x2="726" y2="238" stroke="#8b949e" stroke-width="1" opacity="0.5"/>
 <line x1="706" y1="309" x2="726" y2="309" stroke="#8b949e" stroke-width="1" opacity="0.5"/>
-<text x="716" y="428" fill="#8b949e" font-size="9.5" text-anchor="middle">core 14.3 | n=3</text>
+<text x="716" y="428" fill="#8b949e" font-size="9.5" text-anchor="middle">core 14.3 | n=5</text>
 <text x="716" y="441" fill="#6e7681" font-size="9" text-anchor="middle">56 sites</text>
 <line x1="296" y1="283.819" x2="436" y2="293.096" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="2 4" opacity="0.8"/>
 <line x1="436" y1="293.096" x2="576" y2="256.933" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="2 4" opacity="0.8"/>
@@ -74,14 +74,16 @@
 <circle cx="716" cy="298.776" r="3.2" fill="none" stroke="#8b949e" stroke-width="1.4"/>
 <line x1="296" y1="268.104" x2="436" y2="333.424" stroke="#F08060" stroke-width="2.6"/>
 <line x1="436" y1="333.424" x2="576" y2="285.144" stroke="#F08060" stroke-width="2.6"/>
-<line x1="576" y1="285.144" x2="716" y2="288.552" stroke="#F08060" stroke-width="2.6"/>
+<line x1="576" y1="285.144" x2="711.5" y2="288.552" stroke="#F08060" stroke-width="2.6"/>
 <line x1="436" y1="203.352" x2="571.5" y2="238" stroke="#58C4DC" stroke-width="2.6" stroke-dasharray="3 3"/>
+<line x1="571.5" y1="238" x2="716" y2="238" stroke="#58C4DC" stroke-width="2.6" stroke-dasharray="3 3"/>
 <line x1="296" y1="259.016" x2="436" y2="240.272" stroke="#3FB950" stroke-width="2.6" stroke-dasharray="6 3"/>
 <line x1="436" y1="240.272" x2="580.5" y2="238" stroke="#3FB950" stroke-width="2.6" stroke-dasharray="6 3"/>
 <line x1="580.5" y1="238" x2="716" y2="298.776" stroke="#3FB950" stroke-width="2.6" stroke-dasharray="6 3"/>
 <line x1="296" y1="324.336" x2="436" y2="305.592" stroke="#4F8BFF" stroke-width="2.6" stroke-dasharray="9 3 2 3"/>
 <line x1="436" y1="305.592" x2="576" y2="247.656" stroke="#4F8BFF" stroke-width="2.6" stroke-dasharray="9 3 2 3"/>
 <line x1="576" y1="247.656" x2="716" y2="309" stroke="#4F8BFF" stroke-width="2.6" stroke-dasharray="9 3 2 3"/>
+<line x1="576" y1="199.944" x2="720.5" y2="288.552" stroke="#BC8CFF" stroke-width="2.6" stroke-dasharray="2 3"/>
 <rect x="145.4" y="356.656" width="9.2" height="9.2" fill="#0d1117" stroke="#E9DFA9" stroke-width="1.9"/>
 <circle cx="156.25" cy="352.168" r="4.6" fill="#0d1117" stroke="#F778BA" stroke-width="1.9"/>
 <rect x="139.15" y="347.568" width="9.2" height="9.2" fill="#F08060" stroke="#0d1117" stroke-width="1.3"/>
@@ -92,9 +94,10 @@
 <rect x="291.4" y="263.504" width="9.2" height="9.2" fill="#F08060" stroke="#0d1117" stroke-width="1.3"/>
 <rect x="431.4" y="328.824" width="9.2" height="9.2" fill="#F08060" stroke="#0d1117" stroke-width="1.3"/>
 <rect x="571.4" y="280.544" width="9.2" height="9.2" fill="#F08060" stroke="#0d1117" stroke-width="1.3"/>
-<rect x="711.4" y="283.952" width="9.2" height="9.2" fill="#F08060" stroke="#0d1117" stroke-width="1.3"/>
+<rect x="706.9" y="283.952" width="9.2" height="9.2" fill="#F08060" stroke="#0d1117" stroke-width="1.3"/>
 <circle cx="436" cy="203.352" r="4.6" fill="#58C4DC" stroke="#0d1117" stroke-width="1.3"/>
 <circle cx="571.5" cy="238" r="4.6" fill="#58C4DC" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="716" cy="238" r="4.6" fill="#58C4DC" stroke="#0d1117" stroke-width="1.3"/>
 <polygon points="296,253.416 290.9,263.616 301.1,263.616" fill="#3FB950" stroke="#0d1117" stroke-width="1.3"/>
 <polygon points="436,234.672 430.9,244.872 441.1,244.872" fill="#3FB950" stroke="#0d1117" stroke-width="1.3"/>
 <polygon points="580.5,232.4 575.4,242.6 585.6,242.6" fill="#3FB950" stroke="#0d1117" stroke-width="1.3"/>
@@ -104,9 +107,12 @@
 <polygon points="576,242.056 581.1,247.656 576,253.256 570.9,247.656" fill="#4F8BFF" stroke="#0d1117" stroke-width="1.3"/>
 <polygon points="716,303.4 721.1,309 716,314.6 710.9,309" fill="#4F8BFF" stroke="#0d1117" stroke-width="1.3"/>
 <polygon points="576,205.544 570.9,195.344 581.1,195.344" fill="#BC8CFF" stroke="#0d1117" stroke-width="1.3"/>
+<polygon points="720.5,294.152 715.4,283.952 725.6,283.952" fill="#BC8CFF" stroke="#0d1117" stroke-width="1.3"/>
 <text x="730" y="292.552" fill="#F08060" font-size="11.5" font-weight="700">16.1%</text>
-<text x="730" y="308.552" fill="#3FB950" font-size="11.5" font-weight="700">14.3%</text>
-<text x="730" y="324.552" fill="#4F8BFF" font-size="11.5" font-weight="700">12.5%</text>
+<text x="730" y="242" fill="#58C4DC" font-size="11.5" font-weight="700">25.0%</text>
+<text x="730" y="324.552" fill="#3FB950" font-size="11.5" font-weight="700">14.3%</text>
+<text x="730" y="340.552" fill="#4F8BFF" font-size="11.5" font-weight="700">12.5%</text>
+<text x="730" y="308.552" fill="#BC8CFF" font-size="11.5" font-weight="700">16.1%</text>
 <rect x="812" y="96" width="388" height="284" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 <text x="826" y="114" fill="#f0f6fc" font-size="10" font-weight="700" letter-spacing="0.4">RETESTED ON REPEATS</text>
 <text x="1104" y="114" fill="#8b949e" font-size="10" font-weight="700" text-anchor="end">v0.4</text>
@@ -127,16 +133,16 @@
 <text x="862" y="193" fill="#f0f6fc" font-size="10.5">BCorrect (FMM)</text>
 <text x="1104" y="193" fill="#8b949e" font-size="10.5" text-anchor="end">4.9%</text>
 <text x="1188" y="193" fill="#F08060" font-size="10.5" font-weight="700" text-anchor="end">16.1% <tspan fill="#8b949e" font-weight="400" font-size="9.5">(v4)</tspan></text>
-<line x1="826" y1="214" x2="854" y2="214" stroke="#58C4DC" stroke-width="2.6" stroke-dasharray="3 3"/>
-<circle cx="840" cy="214" r="4.2" fill="#58C4DC" stroke="#0d1117" stroke-width="1.3"/>
-<text x="862" y="218" fill="#f0f6fc" font-size="10.5">LanguageTool API / Web</text>
-<text x="1104" y="218" fill="#8b949e" font-size="10.5" text-anchor="end">26.2%</text>
-<text x="1188" y="218" fill="#58C4DC" font-size="10.5" font-weight="700" text-anchor="end">25.0% <tspan fill="#8b949e" font-weight="400" font-size="9.5">(v3)</tspan></text>
-<line x1="826" y1="239" x2="854" y2="239" stroke="#BC8CFF" stroke-width="2.6" stroke-dasharray="2 3"/>
-<polygon points="840,244.2 835.3,234.8 844.7,234.8" fill="#BC8CFF" stroke="#0d1117" stroke-width="1.3"/>
-<text x="862" y="243" fill="#f0f6fc" font-size="10.5">JSpell Free Web Checker</text>
-<text x="1104" y="243" fill="#8b949e" font-size="10.5" text-anchor="end">29.5%</text>
-<text x="1188" y="243" fill="#BC8CFF" font-size="10.5" font-weight="700" text-anchor="end">31.7% <tspan fill="#8b949e" font-weight="400" font-size="9.5">(v3)</tspan></text>
+<line x1="826" y1="214" x2="854" y2="214" stroke="#BC8CFF" stroke-width="2.6" stroke-dasharray="2 3"/>
+<polygon points="840,219.2 835.3,209.8 844.7,209.8" fill="#BC8CFF" stroke="#0d1117" stroke-width="1.3"/>
+<text x="862" y="218" fill="#f0f6fc" font-size="10.5">JSpell Free Web Checker</text>
+<text x="1104" y="218" fill="#8b949e" font-size="10.5" text-anchor="end">29.5%</text>
+<text x="1188" y="218" fill="#BC8CFF" font-size="10.5" font-weight="700" text-anchor="end">16.1% <tspan fill="#8b949e" font-weight="400" font-size="9.5">(v4)</tspan></text>
+<line x1="826" y1="239" x2="854" y2="239" stroke="#58C4DC" stroke-width="2.6" stroke-dasharray="3 3"/>
+<circle cx="840" cy="239" r="4.2" fill="#58C4DC" stroke="#0d1117" stroke-width="1.3"/>
+<text x="862" y="243" fill="#f0f6fc" font-size="10.5">LanguageTool API / Web</text>
+<text x="1104" y="243" fill="#8b949e" font-size="10.5" text-anchor="end">26.2%</text>
+<text x="1188" y="243" fill="#58C4DC" font-size="10.5" font-weight="700" text-anchor="end">25.0% <tspan fill="#8b949e" font-weight="400" font-size="9.5">(v4)</tspan></text>
 <line x1="824" y1="257" x2="1188" y2="257" stroke="#21262d" stroke-width="1"/>
 <text x="826" y="275" fill="#8b949e" font-size="9.5" font-weight="700" letter-spacing="0.4">V0.4 ANCHOR ONLY (NOT RETESTED)</text>
 <rect x="835.8" y="291.8" width="8.4" height="8.4" fill="#0d1117" stroke="#E9DFA9" stroke-width="1.9"/>

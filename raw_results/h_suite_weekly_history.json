@@ -223,7 +223,7 @@
       "dataset_sha256": "45d0387b105eab2dd0a62032d183d9995a460413f5582687ee9a41bd28997042",
       "scoring_protocol": "v0.4 H-suite: 43.75% spelling, 31.25% grammar, 25% voice",
       "status": "partial; Collection skipped after the JSpell API returned HTTP 403 (Cloudflare error 1010).",
-      "results_recorded_at_utc": "2026-12-16T22:42:31.603234+00:00",
+      "results_recorded_at_utc": "2026-12-17T00:28:28.699735+00:00",
       "provider_scores": {
         "BCorrect (FMM)": {
           "spelling_accuracy": 68.1,
@@ -250,6 +250,32 @@
           "unapproved_edits": 8,
           "correction_site_count": 56,
           "unapproved_edit_rate": 14.3
+        },
+        "JSpell Free Web Checker": {
+          "spelling_accuracy": 78.7,
+          "spelling_target_hits": 37,
+          "spelling_target_count": 47,
+          "grammar_accuracy": 0.0,
+          "grammar_target_hits": 0,
+          "grammar_target_count": 9,
+          "voice_preservation": 89.99,
+          "quality_composite": 56.9,
+          "unapproved_edits": 9,
+          "correction_site_count": 56,
+          "unapproved_edit_rate": 16.1
+        },
+        "LanguageTool API": {
+          "spelling_accuracy": 66.0,
+          "spelling_target_hits": 31,
+          "spelling_target_count": 47,
+          "grammar_accuracy": 11.1,
+          "grammar_target_hits": 1,
+          "grammar_target_count": 9,
+          "voice_preservation": 92.67,
+          "quality_composite": 55.5,
+          "unapproved_edits": 14,
+          "correction_site_count": 56,
+          "unapproved_edit_rate": 25.0
         },
         "DeepL Write": {
           "spelling_accuracy": 87.2,

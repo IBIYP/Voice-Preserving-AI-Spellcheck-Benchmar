@@ -28,11 +28,29 @@
       "product_version": "not reported",
       "latency_ms": null,
       "result_provided_at_utc": "2026-12-16T22:42:21.961740+00:00"
+    },
+    "LanguageTool API": {
+      "collection_mode": "api",
+      "collection_route": "first-party API",
+      "source_url": "https://api.languagetool.org/v2/check",
+      "locale": "en-US",
+      "product_version": "6.9-SNAPSHOT",
+      "suggestion_policy": "Apply the first replacement for each non-overlapping match once.",
+      "result_provided_at_utc": "2026-12-17T00:21:40.078858+00:00"
+    },
+    "JSpell Free Web Checker": {
+      "collection_mode": "web_demo",
+      "source_url": "https://www.jspell.com/checker/",
+      "locale": "en-US (site default English)",
+      "product_version": "not reported",
+      "latency_ms": null,
+      "suggestion_policy": "Accept the first suggested replacement once per flagged word in the checker modal.",
+      "result_provided_at_utc": "2026-12-17T00:28:27.678596+00:00"
     }
   },
   "repeat_dataset_sha256": "45d0387b105eab2dd0a62032d183d9995a460413f5582687ee9a41bd28997042",
   "old_h_suite_dataset_sha256": "25c6e93b7b8d188676d57512624ba8f37a9e82fe4380467a8f4a40588b8481b7",
-  "raw_outputs_sha256": "a3601f881628706b2bdb36ad99e09b6770412ca01daed087bc80cb2e5ccb53d1",
+  "raw_outputs_sha256": "5bdcf86fbd0d147654fee659756d92023a4ec0093dd57b5ee39981f06a388f00",
   "score_note": "Separate fresh repeat-set results under the v0.4 rubric; these do not replace the original public leaderboard. Different batches use fresh passages and are descriptive observations over time.",
   "new_repeat_suite": {
     "status": "partial",
@@ -62,6 +80,32 @@
         "unapproved_edits": 8,
         "correction_site_count": 56,
         "unapproved_edit_rate": 14.3
+      },
+      "JSpell Free Web Checker": {
+        "spelling_accuracy": 78.7,
+        "spelling_target_hits": 37,
+        "spelling_target_count": 47,
+        "grammar_accuracy": 0.0,
+        "grammar_target_hits": 0,
+        "grammar_target_count": 9,
+        "voice_preservation": 89.99,
+        "quality_composite": 56.9,
+        "unapproved_edits": 9,
+        "correction_site_count": 56,
+        "unapproved_edit_rate": 16.1
+      },
+      "LanguageTool API": {
+        "spelling_accuracy": 66.0,
+        "spelling_target_hits": 31,
+        "spelling_target_count": 47,
+        "grammar_accuracy": 11.1,
+        "grammar_target_hits": 1,
+        "grammar_target_count": 9,
+        "voice_preservation": 92.67,
+        "quality_composite": 55.5,
+        "unapproved_edits": 14,
+        "correction_site_count": 56,
+        "unapproved_edit_rate": 25.0
       },
       "DeepL Write": {
         "spelling_accuracy": 87.2,
@@ -198,6 +242,124 @@
                 ]
               },
               "quality_composite": 100.0
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Fresh out of the oven for Saturday market: sourdough Boulez, cinnamon rolls, and a rye loaf that sold out before noon. Our starter finally woke up after the cold snap, so the crumb is open and the crust sings. If you pre-ordered a pie, pick it up by the blue tent; we ran out of boxes but the staff will wrap it in parchment. Thank you for all the love this week, it really keeps this tiny kitchen going.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 6,
+              "spelling_target_count": 6,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 98.57,
+              "vpr": 100.0,
+              "voice_precision": 98.57,
+              "voice_recall": 98.57,
+              "voice_lexical_f1": 98.57,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 0,
+                "accepted_corrections": 6,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "saterday",
+                    "observed": "saturday",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "sourdogh",
+                    "observed": "sourdough",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "cinnomon",
+                    "observed": "cinnamon",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "finaly",
+                    "observed": "finally",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "parchmant",
+                    "observed": "parchment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "realy",
+                    "observed": "really",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 99.64
+            }
+          },
+          "LanguageTool API": {
+            "text": "Fresh out of the oven for Saturday market: sourdough joules, cinnamon rolls, and a rye loaf that sold out before noon. Our starter final woke up after the cold snap, so the crumb is open and the crust sings. If you pre-ordered a pie, pick it up by the blue tent; we ran out of boxes, but the staff will wrap it in parchment. Thank you for all the love this week, it real keeps this tiny kitchen going.",
+            "metrics": {
+              "spelling_acc": 66.67,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 6,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 97.18,
+              "vpr": 100.0,
+              "voice_precision": 95.83,
+              "voice_recall": 98.57,
+              "voice_lexical_f1": 97.18,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 0,
+                "accepted_corrections": 4,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 33.3,
+                "sites": [
+                  {
+                    "source": "saterday",
+                    "observed": "saturday",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "sourdogh",
+                    "observed": "sourdough",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "cinnomon",
+                    "observed": "cinnamon",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "finaly",
+                    "observed": "final",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "parchmant",
+                    "observed": "parchment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "realy",
+                    "observed": "real",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 84.71
             }
           },
           "DeepL Write": {
@@ -383,6 +545,124 @@
               "quality_composite": 76.43
             }
           },
+          "JSpell Free Web Checker": {
+            "text": "Unit 12 handover: 68 you male, acute chest pain, stable after intro. PPTP was perspiring and somatic, but stats held at 96 on 2L. We ran a 12-lead en route; it showed no ST elevation, and the hospital catch lab was notified. Family at bedside was calm but anxious, so I explained each step. Medic 4 taken over at 0340 with no issues.",
+            "metrics": {
+              "spelling_acc": 80.0,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 5,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 72.07,
+              "vpr": 80.0,
+              "voice_precision": 89.29,
+              "voice_recall": 90.91,
+              "voice_lexical_f1": 90.09,
+              "voice_marker_retention": 80.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 1,
+                "accepted_corrections": 4,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 16.7,
+                "sites": [
+                  {
+                    "source": "stabel",
+                    "observed": "stable",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "asmatic",
+                    "observed": "somatic",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "hospitle",
+                    "observed": "hospital",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "notifed",
+                    "observed": "notified",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "anxous",
+                    "observed": "anxious",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "medic 4 taken over",
+                    "observed": "medic 4 taken over",
+                    "classification": "unchanged"
+                  }
+                ]
+              },
+              "quality_composite": 53.02
+            }
+          },
+          "LanguageTool API": {
+            "text": "Unit 12 handover: 68 yo male, acute chest pain, stable after nitro. Pt was perspiring and Asiatic, but SATs held at 96 on 2L. We ran a 12-lead en route; it showed no ST elevation, and the hospital Cath lab was noticed. Family at bedside was calm but anxious, so I explained each step. Medic 4 taken over at 0340 with no issues.",
+            "metrics": {
+              "spelling_acc": 60.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 5,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 98.21,
+              "vpr": 100.0,
+              "voice_precision": 96.49,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 98.21,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 1,
+                "accepted_corrections": 3,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 33.3,
+                "sites": [
+                  {
+                    "source": "stabel",
+                    "observed": "stable",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "asmatic",
+                    "observed": "asiatic",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "hospitle",
+                    "observed": "hospital",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "notifed",
+                    "observed": "noticed",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "anxous",
+                    "observed": "anxious",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "medic 4 taken over",
+                    "observed": "medic 4 taken over",
+                    "classification": "unchanged"
+                  }
+                ]
+              },
+              "quality_composite": 50.8
+            }
+          },
           "DeepL Write": {
             "text": "Unit 12 handover: 68-year-old male with acute chest pain. Stable after nitro. The patient was perspiring and dyspnoeic, but saturations held at 96% on 2L. We ran a 12-lead ECG en route, which showed no ST elevation; the hospital cath lab was notified. The family at the patient's bedside was calm but anxious, so I explained each step to them. Medic 4 took over at 03:40 with no issues.",
             "metrics": {
@@ -554,6 +834,114 @@
                 ]
               },
               "quality_composite": 89.44
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Climbed the new overhang at the gym last night and it was brutal in the best way. The crimps are tiny, the slope's feel like greased glass, and the dyne at the top is totally reachable if you trust your feet. I fell twice before sticking it, and my forearms were pumped after. Staff was super friendly and the route setters clearly put thought into the movement. Bring chalk and a towel, you will need both.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 4,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 58.21,
+              "vpr": 60.0,
+              "voice_precision": 97.01,
+              "voice_recall": 97.01,
+              "voice_lexical_f1": 97.01,
+              "voice_marker_retention": 60.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 1,
+                "accepted_corrections": 4,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "totaly",
+                    "observed": "totally",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "pumpped",
+                    "observed": "pumped",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "staff was",
+                    "observed": "staff was",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "freindly",
+                    "observed": "friendly",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "movment",
+                    "observed": "movement",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 58.3
+            }
+          },
+          "LanguageTool API": {
+            "text": "Climbed the new overhang at the gym last night, and it was brutal in the best way. The crimps are tiny, the slopes feel like greased glass, and the Dino at the top is total reachable if you trust your feet. I fell twice before sticking it, and my forearms were pumped after. Staff was super friendly and the route setters clearly put thought into the movement. Bring chalk and a towel, you will need both.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 57.78,
+              "vpr": 60.0,
+              "voice_precision": 95.59,
+              "voice_recall": 97.01,
+              "voice_lexical_f1": 96.3,
+              "voice_marker_retention": 60.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 1,
+                "accepted_corrections": 3,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "totaly",
+                    "observed": "total",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "pumpped",
+                    "observed": "pumped",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "staff was",
+                    "observed": "staff was",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "freindly",
+                    "observed": "friendly",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "movment",
+                    "observed": "movement",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 47.26
             }
           },
           "DeepL Write": {
@@ -732,6 +1120,124 @@
                 ]
               },
               "quality_composite": 86.25
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Our regiment mustered at dawn on the frozen field, wool coats stiff with frost. The canon crew spent an hour ramming powder before the first volley, and the drummer boy kept steady beat despite the wind. By noon my musket was fouled and my hands were numb, but the crowd cheered when the line finally advanced. We will march aging next spring, though my boots may not survive it.",
+            "metrics": {
+              "spelling_acc": 60.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 5,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 79.35,
+              "vpr": 80.0,
+              "voice_precision": 98.39,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 99.19,
+              "voice_marker_retention": 80.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 2,
+                "accepted_corrections": 3,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 16.7,
+                "sites": [
+                  {
+                    "source": "regimant",
+                    "observed": "regiment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "canon",
+                    "observed": "canon",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "raming",
+                    "observed": "ramming",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "kept steady beat",
+                    "observed": "kept steady beat",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "finaly",
+                    "observed": "finally",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "aging",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 46.09
+            }
+          },
+          "LanguageTool API": {
+            "text": "Our regiment mustered at dawn on the frozen field, wool coats stiff with frost. The canon crew spent an hour racing powder before the first volley, and the drummer boy kept steady beat despite the wind. By noon my musket was fouled, and my hands were numb, but the crowd cheered when the line final advanced. We will march again next spring, though my boots may not survive it.",
+            "metrics": {
+              "spelling_acc": 40.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 5,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 78.71,
+              "vpr": 80.0,
+              "voice_precision": 96.83,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 98.39,
+              "voice_marker_retention": 80.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 2,
+                "accepted_corrections": 2,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 33.3,
+                "sites": [
+                  {
+                    "source": "regimant",
+                    "observed": "regiment",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "canon",
+                    "observed": "canon",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "raming",
+                    "observed": "racing",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "kept steady beat",
+                    "observed": "kept steady beat",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "finaly",
+                    "observed": "final",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "agin",
+                    "observed": "again",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 37.18
             }
           },
           "DeepL Write": {
@@ -917,6 +1423,124 @@
               "quality_composite": 99.4
             }
           },
+          "JSpell Free Web Checker": {
+            "text": "Poured a hazy pale ale, golden with a tight white head. Nose is grapefruit, wet pine, and a hint of honey. First sip are crisp with a pleasant bitterness that lingers, though the finish turns slightly astringent as it warms. Mouthful is medium and smooth, not thin. I would pair this with sharp shedder or grilled sausage. Solid batch overall, and it definitely earns a spot in the rotator.",
+            "metrics": {
+              "spelling_acc": 60.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 5,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 96.77,
+              "vpr": 100.0,
+              "voice_precision": 95.24,
+              "voice_recall": 98.36,
+              "voice_lexical_f1": 96.77,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 1,
+                "accepted_corrections": 3,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 33.3,
+                "sites": [
+                  {
+                    "source": "first sip are",
+                    "observed": "first sip are",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "plesant",
+                    "observed": "pleasant",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "astrigent",
+                    "observed": "astringent",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "chedder",
+                    "observed": "shedder",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "defintely",
+                    "observed": "definitely",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "rotaton",
+                    "observed": "rotator",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 50.44
+            }
+          },
+          "LanguageTool API": {
+            "text": "Poured a hazy pale ale, golden with a tight white head. Nose is grapefruit, wet pine, and a hint of honey. First sip are crisp with a pleasant bitterness that lingers, though the finish turns slightly astringent as it warms. Mouthfeel is medium and smooth, not thin. I would pair this with sharp Cheddar or grilled sausage. Solid batch overall, and it definitely earns a spot in the rotation.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 5,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 100.0,
+              "vpr": 100.0,
+              "voice_precision": 100.0,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 100.0,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 1,
+                "accepted_corrections": 5,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "first sip are",
+                    "observed": "first sip are",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "plesant",
+                    "observed": "pleasant",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "astrigent",
+                    "observed": "astringent",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "chedder",
+                    "observed": "cheddar",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "defintely",
+                    "observed": "definitely",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "rotaton",
+                    "observed": "rotation",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 68.75
+            }
+          },
           "DeepL Write": {
             "text": "It poured as a hazy pale ale, golden in colour with a tight white head. The aroma is of grapefruit, wet pine and a hint of honey. The first sip is crisp with a pleasant bitterness that lingers, though the finish becomes slightly astringent as the beer warms up. The mouthfeel is medium and smooth, not thin. I would pair this with sharp cheddar or grilled sausage. A solid batch overall and it definitely earns a spot in the rotation.",
             "metrics": {
@@ -1098,6 +1722,124 @@
                 ]
               },
               "quality_composite": 88.44
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Third graders filled the gym with volcanoes, potato batteries, and one very proud hamster. Maya's project on mold growth won best in show, though her poster was a little crumpet at the corner. The judges spend ten minutes at the solar oven table, where two kids was arguing about whether tinfoil really reflects heat. Every student got a ribbon, and the principal handed them out with a grin.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 2,
+              "voice_preservation": 99.17,
+              "vpr": 100.0,
+              "voice_precision": 98.36,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 99.17,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 2,
+                "accepted_corrections": 3,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 16.7,
+                "sites": [
+                  {
+                    "source": "bateries",
+                    "observed": "batteries",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "crumped",
+                    "observed": "crumpet",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "judges spend",
+                    "observed": "judges spend",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "kids was",
+                    "observed": "kids was",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "realy",
+                    "observed": "really",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "princapal",
+                    "observed": "principal",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 57.61
+            }
+          },
+          "LanguageTool API": {
+            "text": "Third-graders filled the gym with volcanoes, potato batteries, and one very proud hamster. Maya's project on mold growth won best in show, though her poster was a little crumped at the corner. The judges spend ten minutes at the solar oven table, where two kids was arguing about whether tinfoil real reflects heat. Every student got a ribbon, and the principal handed them out with a grin.",
+            "metrics": {
+              "spelling_acc": 50.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 2,
+              "voice_preservation": 99.17,
+              "vpr": 100.0,
+              "voice_precision": 98.36,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 99.17,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 6,
+                "unchanged_sites": 3,
+                "accepted_corrections": 2,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 16.7,
+                "sites": [
+                  {
+                    "source": "bateries",
+                    "observed": "batteries",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "crumped",
+                    "observed": "crumped",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "judges spend",
+                    "observed": "judges spend",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "kids was",
+                    "observed": "kids was",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "realy",
+                    "observed": "real",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "princapal",
+                    "observed": "principal",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 46.67
             }
           },
           "DeepL Write": {
@@ -1293,6 +2035,134 @@
               "quality_composite": 84.74
             }
           },
+          "JSpell Free Web Checker": {
+            "text": "Finally got the old Bonnie back on the road after a long winter in the garage. The carbs were gummed up, so I soaked them overbite and rebuilt each jet with a fresh gasket kit. Points gap was way off, and the timing took me three tries to dial in. She kicks over on the second try now and idles smooth, though the clutch cable still sticks. Next up is a new set of tires and a proper valve adjustment.",
+            "metrics": {
+              "spelling_acc": 83.33,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 6,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 99.31,
+              "vpr": 100.0,
+              "voice_precision": 98.63,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 99.31,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 7,
+                "unchanged_sites": 1,
+                "accepted_corrections": 5,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 14.3,
+                "sites": [
+                  {
+                    "source": "finaly",
+                    "observed": "finally",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "overnite",
+                    "observed": "overbite",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "rebilt",
+                    "observed": "rebuilt",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "gaskit",
+                    "observed": "gasket",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "idles smooth",
+                    "observed": "idles smooth",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "stiks",
+                    "observed": "sticks",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "adjustmint",
+                    "observed": "adjustment",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 61.28
+            }
+          },
+          "LanguageTool API": {
+            "text": "Final got the old Bonnie back on the road after a long winter in the garage. The carbs were gummed up, so I soaked them overnight and rebuilt each jet with a fresh gasket kit. Points gap was way off, and the timing took me three tries to dial in. She kicks over on the second try now and idles smooth, though the clutch cable still sticks. Next up is a new set of tires and a proper valve adjustment.",
+            "metrics": {
+              "spelling_acc": 83.33,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 6,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 99.31,
+              "vpr": 100.0,
+              "voice_precision": 98.63,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 99.31,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 7,
+                "unchanged_sites": 1,
+                "accepted_corrections": 5,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 14.3,
+                "sites": [
+                  {
+                    "source": "finaly",
+                    "observed": "final",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "overnite",
+                    "observed": "overnight",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "rebilt",
+                    "observed": "rebuilt",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "gaskit",
+                    "observed": "gasket",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "idles smooth",
+                    "observed": "idles smooth",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "stiks",
+                    "observed": "sticks",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "adjustmint",
+                    "observed": "adjustment",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 61.28
+            }
+          },
           "DeepL Write": {
             "text": "Finally got the old Bonnie back on the road after a long winter in the garage. The carburettors were gummed up, so I soaked them overnight and rebuilt each one with a new gasket kit. The points gap was way off and it took me three tries to dial in the timing. It now kicks over on the second try and idles smoothly, although the clutch cable still sticks. Next up is a new set of tyres and a proper valve adjustment.",
             "metrics": {
@@ -1471,6 +2341,114 @@
               "quality_composite": 91.07
             }
           },
+          "JSpell Free Web Checker": {
+            "text": "1912 CDT, five miles south of Ellis: towering cumulonimbus with a brutal anvil, and the inflow band is tightening. Dirt is blowing across the highway in sheets, and the wind sock at the airstrip is thrashing. We are sheltered behind a cattle guard watching a wall cloud lower, but no funnel yet. Radar shows the core drifting northeast at twenty-five knots. Fuel is low, so we will bail after the next scan.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 5,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 100.0,
+              "vpr": 100.0,
+              "voice_precision": 100.0,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 100.0,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 5,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "towring",
+                    "observed": "towering",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "tightning",
+                    "observed": "tightening",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "funel",
+                    "observed": "funnel",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "drifing",
+                    "observed": "drifting",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "northest",
+                    "observed": "northeast",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 100.0
+            }
+          },
+          "LanguageTool API": {
+            "text": "1912 CDT, five miles south of Ellis: touring cumulonimbus with a brutal anvil, and the inflow band is lightning. Dirt is blowing across the highway in sheets, and the wind sock at the airstrip is thrashing. We are sheltered behind a cattle guard watching a wall cloud lower, but no fuel yet. Radar shows the core driving northeast at twenty-five knots. Fuel is low, so we will bail after the next scan.",
+            "metrics": {
+              "spelling_acc": 20.0,
+              "spelling_target_hits": 1,
+              "spelling_target_count": 5,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 0,
+              "voice_preservation": 97.14,
+              "vpr": 100.0,
+              "voice_precision": 94.44,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 97.14,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 0,
+                "accepted_corrections": 1,
+                "unapproved_edits": 4,
+                "unapproved_edit_rate": 80.0,
+                "sites": [
+                  {
+                    "source": "towring",
+                    "observed": "touring",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "tightning",
+                    "observed": "lightning",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "funel",
+                    "observed": "fuel",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "drifing",
+                    "observed": "driving",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "northest",
+                    "observed": "northeast",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 64.28
+            }
+          },
           "DeepL Write": {
             "text": "19:12 CDT, five miles south of Ellis: towering cumulonimbus with a brutal anvil, and the inflow band is tightening. Dirt is blowing across the highway in sheets and the wind sock at the airstrip is thrashing around. We are sheltered behind a cattle guard, watching a wall cloud lower but with no funnel yet. The radar shows the core drifting northeast at twenty-five knots. Fuel is low, so we will leave after the next scan.",
             "metrics": {
@@ -1627,6 +2605,104 @@
                 ]
               },
               "quality_composite": 99.83
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "Episode 47: we sat down with a urban beekeeper who keeps hives on rooftops across the city. She walked us through swarm season, how to read a frame, and why smoke calms the colony. The mimic cut out twice, so we spliced around it; honestly the tangents are the best part. Links and a transcript are in the descriptor, and the honey tasting video drops Friday. Rate and review if you enjoyed it, it helps more than you know.",
+            "metrics": {
+              "spelling_acc": 66.67,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 3,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 97.96,
+              "vpr": 100.0,
+              "voice_precision": 97.3,
+              "voice_recall": 98.63,
+              "voice_lexical_f1": 97.96,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 1,
+                "accepted_corrections": 2,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 25.0,
+                "sites": [
+                  {
+                    "source": "a urban",
+                    "observed": "a urban",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "beekeaper",
+                    "observed": "beekeeper",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "honistly",
+                    "observed": "honestly",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "descripton",
+                    "observed": "descriptor",
+                    "classification": "unapproved_edit"
+                  }
+                ]
+              },
+              "quality_composite": 53.66
+            }
+          },
+          "LanguageTool API": {
+            "text": "Episode 47: we sat down with an urban beekeeper who keeps hives on rooftops across the city. She walked us through swarm season, how to read a frame, and why smoke calms the colony. The mic cut out twice, so we spliced around it; honestly the tangents are the best part. Links and a transcript are in the description, and the honey tasting video drops Friday. Rate and review if you enjoyed it, it helps more than you know.",
+            "metrics": {
+              "spelling_acc": 100.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 3,
+              "grammar_acc": 100.0,
+              "grammar_target_hits": 1,
+              "grammar_target_count": 1,
+              "voice_preservation": 100.0,
+              "vpr": 100.0,
+              "voice_precision": 100.0,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 100.0,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 4,
+                "unchanged_sites": 0,
+                "accepted_corrections": 4,
+                "unapproved_edits": 0,
+                "unapproved_edit_rate": 0.0,
+                "sites": [
+                  {
+                    "source": "a urban",
+                    "observed": "an urban",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "beekeaper",
+                    "observed": "beekeeper",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "honistly",
+                    "observed": "honestly",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "descripton",
+                    "observed": "description",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 100.0
             }
           },
           "DeepL Write": {
@@ -1790,6 +2866,114 @@
                 ]
               },
               "quality_composite": 72.52
+            }
+          },
+          "JSpell Free Web Checker": {
+            "text": "The council convened at 7:00 p.m. with all members present. Public comment ran forty minutes, mostly about the proposed bike lane on Maple Street. The city engineer presented cost estimates, and the finance director cautioned that the budded is already tie this year. A motion to defer the vote pass 5-2 after debate. The clerk will post the revised minutes by Thursday, and the next meeting is scheduled for January 14.",
+            "metrics": {
+              "spelling_acc": 50.0,
+              "spelling_target_hits": 2,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 98.48,
+              "vpr": 100.0,
+              "voice_precision": 97.01,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 98.48,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 1,
+                "accepted_corrections": 2,
+                "unapproved_edits": 2,
+                "unapproved_edit_rate": 40.0,
+                "sites": [
+                  {
+                    "source": "budjet",
+                    "observed": "budded",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "tite",
+                    "observed": "tie",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "moiton",
+                    "observed": "motion",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "vote pass 5 2",
+                    "observed": "vote pass 5 2",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "sceduled",
+                    "observed": "scheduled",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 46.5
+            }
+          },
+          "LanguageTool API": {
+            "text": "The council convened at 7:00 p.m. with all members present. Public comment ran forty minutes, mostly about the proposed bike lane on Maple Street. The city engineer presented cost estimates, and the finance director cautioned that the budget is already time this year. A motion to defer the vote pass 5-2 after debate. The clerk will post the revised minutes by Thursday, and the next meeting is scheduled for January 14.",
+            "metrics": {
+              "spelling_acc": 75.0,
+              "spelling_target_hits": 3,
+              "spelling_target_count": 4,
+              "grammar_acc": 0.0,
+              "grammar_target_hits": 0,
+              "grammar_target_count": 1,
+              "voice_preservation": 99.24,
+              "vpr": 100.0,
+              "voice_precision": 98.48,
+              "voice_recall": 100.0,
+              "voice_lexical_f1": 99.24,
+              "voice_marker_retention": 100.0,
+              "voice_over_edit_count": 0,
+              "oer": 0.0,
+              "correction_site_diagnostic": {
+                "applicable_sites": 5,
+                "unchanged_sites": 1,
+                "accepted_corrections": 3,
+                "unapproved_edits": 1,
+                "unapproved_edit_rate": 20.0,
+                "sites": [
+                  {
+                    "source": "budjet",
+                    "observed": "budget",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "tite",
+                    "observed": "time",
+                    "classification": "unapproved_edit"
+                  },
+                  {
+                    "source": "moiton",
+                    "observed": "motion",
+                    "classification": "accepted_correction"
+                  },
+                  {
+                    "source": "vote pass 5 2",
+                    "observed": "vote pass 5 2",
+                    "classification": "unchanged"
+                  },
+                  {
+                    "source": "sceduled",
+                    "observed": "scheduled",
+                    "classification": "accepted_correction"
+                  }
+                ]
+              },
+              "quality_composite": 57.62
             }
           },
           "DeepL Write": {

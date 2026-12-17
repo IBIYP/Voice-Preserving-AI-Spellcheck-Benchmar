@@ -7,6 +7,7 @@ from unittest.mock import patch
 from run_h_suite_repeat import (
     ENGINE_NAMES,
     JSPELL_WEB_ENGINE,
+    LANGUAGETOOL_API_ENGINE,
     MANIFEST_PATH,
     ROOT,
     _empty_run,
@@ -14,8 +15,10 @@ from run_h_suite_repeat import (
     _load_or_create_run,
     _read_manifest,
     _request_bcorrect,
+    _request_languagetool,
     _request_textgears,
     _score_suite,
+    apply_languagetool_matches,
     apply_textgears_suggestions,
     record_weekly_history,
 )
@@ -46,10 +49,13 @@ class RepeatSuiteManifestTests(unittest.TestCase):
                 "BCorrect (FMM)": {},
                 "TextGears API": {},
                 JSPELL_WEB_ENGINE: {},
+                LANGUAGETOOL_API_ENGINE: {},
             }
             for index in range(1, 11)
         }
-        self.assertIn(JSPELL_WEB_ENGINE, _available_repeat_engines(complete))
+        available = _available_repeat_engines(complete)
+        self.assertIn(JSPELL_WEB_ENGINE, available)
+        self.assertIn(LANGUAGETOOL_API_ENGINE, available)
 
     def test_record_weekly_history_upserts_without_duplicating_batch(self):
         manifest = _read_manifest(ROOT / "benchmark_data" / "h_suite_repeat_v2.json")
@@ -228,6 +234,56 @@ class ProviderAdapterTests(unittest.TestCase):
             args[1]["Content-Type"],
             "application/x-www-form-urlencoded",
         )
+        self.assertEqual(
+            kwargs["data"].decode("utf-8"),
+            "text=The+freind+arrived.&language=en-US",
+        )
+
+    def test_languagetool_applies_first_replacement_and_skips_overlaps(self):
+        text = "The freind was in the gardn."
+        matches = [
+            {
+                "offset": text.index("gardn"),
+                "length": len("gardn"),
+                "replacements": [{"value": "garden"}],
+            },
+            {
+                "offset": text.index("freind"),
+                "length": len("freind"),
+                "replacements": [{"value": "friend"}, {"value": "fiend"}],
+            },
+            {
+                "offset": text.index("freind") + 1,
+                "length": 3,
+                "replacements": [{"value": "bad"}],
+            },
+        ]
+        self.assertEqual(
+            apply_languagetool_matches(text, matches),
+            "The friend was in the garden.",
+        )
+
+    def test_languagetool_request_uses_public_v2_endpoint(self):
+        text = "The freind arrived."
+        response = {
+            "matches": [
+                {
+                    "offset": 4,
+                    "length": 6,
+                    "replacements": [{"value": "friend"}],
+                }
+            ]
+        }
+        with patch(
+            "run_h_suite_repeat._request_json",
+            return_value=(response, 120.5, "started", "completed", 200),
+        ) as request:
+            result = _request_languagetool(text)
+
+        self.assertEqual(result["text"], "The friend arrived.")
+        self.assertEqual(result["latency_ms"], 120.5)
+        args, kwargs = request.call_args
+        self.assertEqual(args[0], "https://api.languagetool.org/v2/check")
         self.assertEqual(
             kwargs["data"].decode("utf-8"),
             "text=The+freind+arrived.&language=en-US",
